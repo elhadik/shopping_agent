@@ -1,0 +1,1960 @@
+[
+  {
+    "id": "PROD-001",
+    "name": "Outdoor Wicker Sofa 1",
+    "category": "Furniture",
+    "price": 469.99,
+    "image_url": "https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=500",
+    "description": "Premium outdoor wicker sofa 1 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 7,
+    "reviews": {
+      "rating": 4.3,
+      "count": 185,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-002",
+    "name": "Patio Dining Table 1",
+    "category": "Furniture",
+    "price": 293.99,
+    "image_url": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=500",
+    "description": "Premium patio dining table 1 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 3,
+    "reviews": {
+      "rating": 4.3,
+      "count": 90,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Extremely comfortable and sturdy!",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-003",
+    "name": "Outdoor Lounge Chair 1",
+    "category": "Furniture",
+    "price": 152.99,
+    "image_url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500",
+    "description": "Premium outdoor lounge chair 1 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 8,
+    "reviews": {
+      "rating": 5.0,
+      "count": 173,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-004",
+    "name": "Patio Umbrella 1",
+    "category": "Furniture",
+    "price": 84.79,
+    "image_url": "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=500",
+    "description": "Premium patio umbrella 1 suitable for indoor and outdoor staging.",
+    "color": "Beige",
+    "in_stock": true,
+    "stock_count": 2,
+    "reviews": {
+      "rating": 4.1,
+      "count": 23,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-005",
+    "name": "Adirondack Chair 1",
+    "category": "Furniture",
+    "price": 80.99,
+    "image_url": "https://images.unsplash.com/photo-1561053720-76cd73ff22c3?w=500",
+    "description": "Premium adirondack chair 1 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 3.9,
+      "count": 118,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "A perfect addition to my outdoor patio space.",
+        "Exceeded my expectations, beautiful color."
+      ]
+    }
+  },
+  {
+    "id": "PROD-006",
+    "name": "Outdoor Loveseat 1",
+    "category": "Furniture",
+    "price": 328.99,
+    "image_url": "https://images.unsplash.com/photo-1579656335342-fdfb8b50f7aa?w=500",
+    "description": "Premium outdoor loveseat 1 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 3.8,
+      "count": 123,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-007",
+    "name": "Teak Garden Bench 1",
+    "category": "Furniture",
+    "price": 195.99,
+    "image_url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",
+    "description": "Premium teak garden bench 1 suitable for indoor and outdoor staging.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 13,
+    "reviews": {
+      "rating": 4.9,
+      "count": 144,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Very high build quality, weather resistant.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-008",
+    "name": "Hammock with Stand 1",
+    "category": "Furniture",
+    "price": 132.59,
+    "image_url": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=500",
+    "description": "Premium hammock with stand 1 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 9,
+    "reviews": {
+      "rating": 4.7,
+      "count": 191,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "A perfect addition to my outdoor patio space.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-009",
+    "name": "Patio Fire Pit Table 1",
+    "category": "Furniture",
+    "price": 423.99,
+    "image_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500",
+    "description": "Premium patio fire pit table 1 suitable for indoor and outdoor staging.",
+    "color": "Beige",
+    "in_stock": true,
+    "stock_count": 4,
+    "reviews": {
+      "rating": 4.8,
+      "count": 111,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Very high build quality, weather resistant.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-010",
+    "name": "Outdoor Bar Stool 1",
+    "category": "Furniture",
+    "price": 62.99,
+    "image_url": "https://images.unsplash.com/photo-1505693390401-0bc87f17b607?w=500",
+    "description": "Premium outdoor bar stool 1 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 17,
+    "reviews": {
+      "rating": 4.9,
+      "count": 135,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-011",
+    "name": "Rocking Chair 1",
+    "category": "Furniture",
+    "price": 112.79,
+    "image_url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500",
+    "description": "Premium rocking chair 1 suitable for indoor and outdoor staging.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 5,
+    "reviews": {
+      "rating": 5.0,
+      "count": 24,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-012",
+    "name": "Chaise Lounge 1",
+    "category": "Furniture",
+    "price": 176.39,
+    "image_url": "https://images.unsplash.com/photo-1517705008128-361805f42e86?w=500",
+    "description": "Premium chaise lounge 1 suitable for indoor and outdoor staging.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 6,
+    "reviews": {
+      "rating": 4.5,
+      "count": 158,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-013",
+    "name": "Bistro Set (3-Piece) 1",
+    "category": "Furniture",
+    "price": 163.19,
+    "image_url": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500",
+    "description": "Premium bistro set (3-piece) 1 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 3,
+    "reviews": {
+      "rating": 4.8,
+      "count": 161,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Assembly took some time but the instructions were clear.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-014",
+    "name": "Sectional Patio Set 1",
+    "category": "Furniture",
+    "price": 953.99,
+    "image_url": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500",
+    "description": "Premium sectional patio set 1 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 2,
+    "reviews": {
+      "rating": 4.7,
+      "count": 177,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Exceeded my expectations, beautiful color."
+      ]
+    }
+  },
+  {
+    "id": "PROD-015",
+    "name": "Garden Storage Bench 1",
+    "category": "Furniture",
+    "price": 125.99,
+    "image_url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500",
+    "description": "Premium garden storage bench 1 suitable for indoor and outdoor staging.",
+    "color": "Beige",
+    "in_stock": true,
+    "stock_count": 9,
+    "reviews": {
+      "rating": 4.8,
+      "count": 62,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "A perfect addition to my outdoor patio space.",
+        "Exceeded my expectations, beautiful color."
+      ]
+    }
+  },
+  {
+    "id": "PROD-016",
+    "name": "Coffee Table 1",
+    "category": "Furniture",
+    "price": 112.8,
+    "image_url": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=500",
+    "description": "Premium coffee table 1 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.3,
+      "count": 119,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-017",
+    "name": "Dining Table 1",
+    "category": "Furniture",
+    "price": 441.0,
+    "image_url": "https://images.unsplash.com/photo-1577140917170-285929fb55b7?w=500",
+    "description": "Premium dining table 1 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.9,
+      "count": 219,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "A perfect addition to my outdoor patio space.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-018",
+    "name": "Armchair 1",
+    "category": "Furniture",
+    "price": 153.0,
+    "image_url": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500",
+    "description": "Premium armchair 1 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": true,
+    "stock_count": 6,
+    "reviews": {
+      "rating": 4.4,
+      "count": 93,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Exceeded my expectations, beautiful color.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-019",
+    "name": "Office Chair 1",
+    "category": "Furniture",
+    "price": 201.39,
+    "image_url": "https://images.unsplash.com/photo-1580481072645-022f9a6dbf27?w=500",
+    "description": "Premium office chair 1 suitable for indoor and outdoor staging.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 17,
+    "reviews": {
+      "rating": 4.5,
+      "count": 90,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Exceeded my expectations, beautiful color.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-020",
+    "name": "Bookshelf 1",
+    "category": "Furniture",
+    "price": 89.99,
+    "image_url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=500",
+    "description": "Premium bookshelf 1 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": true,
+    "stock_count": 11,
+    "reviews": {
+      "rating": 4.9,
+      "count": 68,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-021",
+    "name": "Outdoor Wicker Sofa 2",
+    "category": "Furniture",
+    "price": 469.99,
+    "image_url": "https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=500",
+    "description": "Premium outdoor wicker sofa 2 suitable for indoor and outdoor staging.",
+    "color": "Beige",
+    "in_stock": true,
+    "stock_count": 20,
+    "reviews": {
+      "rating": 4.9,
+      "count": 182,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "A perfect addition to my outdoor patio space.",
+        "Exceeded my expectations, beautiful color."
+      ]
+    }
+  },
+  {
+    "id": "PROD-022",
+    "name": "Patio Dining Table 2",
+    "category": "Furniture",
+    "price": 293.99,
+    "image_url": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=500",
+    "description": "Premium patio dining table 2 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 19,
+    "reviews": {
+      "rating": 4.2,
+      "count": 100,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-023",
+    "name": "Outdoor Lounge Chair 2",
+    "category": "Furniture",
+    "price": 152.99,
+    "image_url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500",
+    "description": "Premium outdoor lounge chair 2 suitable for indoor and outdoor staging.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.5,
+      "count": 115,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Very high build quality, weather resistant.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-024",
+    "name": "Patio Umbrella 2",
+    "category": "Furniture",
+    "price": 84.79,
+    "image_url": "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=500",
+    "description": "Premium patio umbrella 2 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.7,
+      "count": 28,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Exceeded my expectations, beautiful color.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-025",
+    "name": "Adirondack Chair 2",
+    "category": "Furniture",
+    "price": 80.99,
+    "image_url": "https://images.unsplash.com/photo-1561053720-76cd73ff22c3?w=500",
+    "description": "Premium adirondack chair 2 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.4,
+      "count": 51,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-026",
+    "name": "Outdoor Loveseat 2",
+    "category": "Furniture",
+    "price": 328.99,
+    "image_url": "https://images.unsplash.com/photo-1579656335342-fdfb8b50f7aa?w=500",
+    "description": "Premium outdoor loveseat 2 suitable for indoor and outdoor staging.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 8,
+    "reviews": {
+      "rating": 4.6,
+      "count": 90,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "Assembly took some time but the instructions were clear.",
+        "Exceeded my expectations, beautiful color."
+      ]
+    }
+  },
+  {
+    "id": "PROD-027",
+    "name": "Teak Garden Bench 2",
+    "category": "Furniture",
+    "price": 195.99,
+    "image_url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",
+    "description": "Premium teak garden bench 2 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.6,
+      "count": 165,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-028",
+    "name": "Hammock with Stand 2",
+    "category": "Furniture",
+    "price": 132.59,
+    "image_url": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=500",
+    "description": "Premium hammock with stand 2 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": true,
+    "stock_count": 8,
+    "reviews": {
+      "rating": 4.4,
+      "count": 75,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-029",
+    "name": "Patio Fire Pit Table 2",
+    "category": "Furniture",
+    "price": 423.99,
+    "image_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500",
+    "description": "Premium patio fire pit table 2 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": true,
+    "stock_count": 15,
+    "reviews": {
+      "rating": 4.5,
+      "count": 83,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-030",
+    "name": "Outdoor Bar Stool 2",
+    "category": "Furniture",
+    "price": 62.99,
+    "image_url": "https://images.unsplash.com/photo-1505693390401-0bc87f17b607?w=500",
+    "description": "Premium outdoor bar stool 2 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 16,
+    "reviews": {
+      "rating": 4.2,
+      "count": 108,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-031",
+    "name": "Rocking Chair 2",
+    "category": "Furniture",
+    "price": 112.79,
+    "image_url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500",
+    "description": "Premium rocking chair 2 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 21,
+    "reviews": {
+      "rating": 4.2,
+      "count": 192,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-032",
+    "name": "Chaise Lounge 2",
+    "category": "Furniture",
+    "price": 176.39,
+    "image_url": "https://images.unsplash.com/photo-1517705008128-361805f42e86?w=500",
+    "description": "Premium chaise lounge 2 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 8,
+    "reviews": {
+      "rating": 4.5,
+      "count": 197,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Very high build quality, weather resistant.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-033",
+    "name": "Bistro Set (3-Piece) 2",
+    "category": "Furniture",
+    "price": 163.19,
+    "image_url": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=500",
+    "description": "Premium bistro set (3-piece) 2 suitable for indoor and outdoor staging.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 12,
+    "reviews": {
+      "rating": 4.7,
+      "count": 101,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "Assembly took some time but the instructions were clear."
+      ]
+    }
+  },
+  {
+    "id": "PROD-034",
+    "name": "Sectional Patio Set 2",
+    "category": "Furniture",
+    "price": 953.99,
+    "image_url": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500",
+    "description": "Premium sectional patio set 2 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 5.0,
+      "count": 10,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Assembly took some time but the instructions were clear.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-035",
+    "name": "Garden Storage Bench 2",
+    "category": "Furniture",
+    "price": 125.99,
+    "image_url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=500",
+    "description": "Premium garden storage bench 2 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 5,
+    "reviews": {
+      "rating": 4.2,
+      "count": 72,
+      "comments": [
+        "Extremely comfortable and sturdy!",
+        "Exceeded my expectations, beautiful color.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-036",
+    "name": "Coffee Table 2",
+    "category": "Furniture",
+    "price": 112.8,
+    "image_url": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=500",
+    "description": "Premium coffee table 2 suitable for indoor and outdoor staging.",
+    "color": "Beige",
+    "in_stock": true,
+    "stock_count": 13,
+    "reviews": {
+      "rating": 4.2,
+      "count": 148,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Exceeded my expectations, beautiful color.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-037",
+    "name": "Dining Table 2",
+    "category": "Furniture",
+    "price": 441.0,
+    "image_url": "https://images.unsplash.com/photo-1577140917170-285929fb55b7?w=500",
+    "description": "Premium dining table 2 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 3.6,
+      "count": 114,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-038",
+    "name": "Armchair 2",
+    "category": "Furniture",
+    "price": 153.0,
+    "image_url": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500",
+    "description": "Premium armchair 2 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 5.0,
+      "count": 119,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-039",
+    "name": "Office Chair 2",
+    "category": "Furniture",
+    "price": 201.39,
+    "image_url": "https://images.unsplash.com/photo-1580481072645-022f9a6dbf27?w=500",
+    "description": "Premium office chair 2 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 4.1,
+      "count": 116,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-040",
+    "name": "Bookshelf 2",
+    "category": "Furniture",
+    "price": 89.99,
+    "image_url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=500",
+    "description": "Premium bookshelf 2 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 7,
+    "reviews": {
+      "rating": 4.6,
+      "count": 171,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-041",
+    "name": "Outdoor Wicker Sofa 3",
+    "category": "Furniture",
+    "price": 469.99,
+    "image_url": "https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=500",
+    "description": "Premium outdoor wicker sofa 3 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 21,
+    "reviews": {
+      "rating": 4.0,
+      "count": 76,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-042",
+    "name": "Patio Dining Table 3",
+    "category": "Furniture",
+    "price": 293.99,
+    "image_url": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=500",
+    "description": "Premium patio dining table 3 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.9,
+      "count": 114,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-043",
+    "name": "Outdoor Lounge Chair 3",
+    "category": "Furniture",
+    "price": 152.99,
+    "image_url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500",
+    "description": "Premium outdoor lounge chair 3 suitable for indoor and outdoor staging.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 25,
+    "reviews": {
+      "rating": 4.2,
+      "count": 45,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Very high build quality, weather resistant.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-044",
+    "name": "Patio Umbrella 3",
+    "category": "Furniture",
+    "price": 84.79,
+    "image_url": "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=500",
+    "description": "Premium patio umbrella 3 suitable for indoor and outdoor staging.",
+    "color": "Green",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 4.0,
+      "count": 110,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-045",
+    "name": "Adirondack Chair 3",
+    "category": "Furniture",
+    "price": 80.99,
+    "image_url": "https://images.unsplash.com/photo-1561053720-76cd73ff22c3?w=500",
+    "description": "Premium adirondack chair 3 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 4.0,
+      "count": 187,
+      "comments": [
+        "Very high build quality, weather resistant.",
+        "Assembly took some time but the instructions were clear.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-046",
+    "name": "Outdoor Loveseat 3",
+    "category": "Furniture",
+    "price": 328.99,
+    "image_url": "https://images.unsplash.com/photo-1579656335342-fdfb8b50f7aa?w=500",
+    "description": "Premium outdoor loveseat 3 suitable for indoor and outdoor staging.",
+    "color": "Blue",
+    "in_stock": true,
+    "stock_count": 20,
+    "reviews": {
+      "rating": 4.3,
+      "count": 105,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-047",
+    "name": "Teak Garden Bench 3",
+    "category": "Furniture",
+    "price": 195.99,
+    "image_url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",
+    "description": "Premium teak garden bench 3 suitable for indoor and outdoor staging.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 20,
+    "reviews": {
+      "rating": 5.0,
+      "count": 220,
+      "comments": [
+        "Assembly took some time but the instructions were clear.",
+        "Exceeded my expectations, beautiful color.",
+        "Very high build quality, weather resistant."
+      ]
+    }
+  },
+  {
+    "id": "PROD-048",
+    "name": "Hammock with Stand 3",
+    "category": "Furniture",
+    "price": 132.59,
+    "image_url": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=500",
+    "description": "Premium hammock with stand 3 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 14,
+    "reviews": {
+      "rating": 4.6,
+      "count": 77,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Assembly took some time but the instructions were clear.",
+        "Exceeded my expectations, beautiful color."
+      ]
+    }
+  },
+  {
+    "id": "PROD-049",
+    "name": "Patio Fire Pit Table 3",
+    "category": "Furniture",
+    "price": 423.99,
+    "image_url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500",
+    "description": "Premium patio fire pit table 3 suitable for indoor and outdoor staging.",
+    "color": "Brown",
+    "in_stock": true,
+    "stock_count": 15,
+    "reviews": {
+      "rating": 4.1,
+      "count": 74,
+      "comments": [
+        "Exceeded my expectations, beautiful color.",
+        "A perfect addition to my outdoor patio space."
+      ]
+    }
+  },
+  {
+    "id": "PROD-050",
+    "name": "Outdoor Bar Stool 3",
+    "category": "Furniture",
+    "price": 62.99,
+    "image_url": "https://images.unsplash.com/photo-1505693390401-0bc87f17b607?w=500",
+    "description": "Premium outdoor bar stool 3 suitable for indoor and outdoor staging.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 24,
+    "reviews": {
+      "rating": 4.9,
+      "count": 124,
+      "comments": [
+        "A perfect addition to my outdoor patio space.",
+        "Extremely comfortable and sturdy!"
+      ]
+    }
+  },
+  {
+    "id": "PROD-051",
+    "name": "Smart LED TV 55\" 1",
+    "category": "Electronics",
+    "price": 436.49,
+    "image_url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500",
+    "description": "Latest model of smart led tv 55\" 1 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 21,
+    "reviews": {
+      "rating": 4.2,
+      "count": 68,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Best value for money in this price range.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-052",
+    "name": "Wireless Headphones 1",
+    "category": "Electronics",
+    "price": 98.99,
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    "description": "Latest model of wireless headphones 1 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 4.1,
+      "count": 165,
+      "comments": [
+        "Best value for money in this price range.",
+        "Very satisfied, does exactly what is described.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-053",
+    "name": "Bluetooth Speaker 1",
+    "category": "Electronics",
+    "price": 50.49,
+    "image_url": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    "description": "Latest model of bluetooth speaker 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 3.7,
+      "count": 43,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Clear screen and super fast processor.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-054",
+    "name": "Smartwatch v2 1",
+    "category": "Electronics",
+    "price": 205.99,
+    "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    "description": "Latest model of smartwatch v2 1 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 4.6,
+      "count": 117,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Best value for money in this price range.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-055",
+    "name": "Noise Cancelling Earbuds 1",
+    "category": "Electronics",
+    "price": 123.49,
+    "image_url": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",
+    "description": "Latest model of noise cancelling earbuds 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 4.1,
+      "count": 74,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-056",
+    "name": "Laptop Pro 14\" 1",
+    "category": "Electronics",
+    "price": 969.99,
+    "image_url": "https://images.unsplash.com/photo-1496181130204-755241544e3f?w=500",
+    "description": "Latest model of laptop pro 14\" 1 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 20,
+    "reviews": {
+      "rating": 4.0,
+      "count": 142,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-057",
+    "name": "Tablet 10\" 1",
+    "category": "Electronics",
+    "price": 247.49,
+    "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
+    "description": "Latest model of tablet 10\" 1 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 24,
+    "reviews": {
+      "rating": 4.7,
+      "count": 26,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-058",
+    "name": "Smartphone 5G 1",
+    "category": "Electronics",
+    "price": 706.99,
+    "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+    "description": "Latest model of smartphone 5g 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 21,
+    "reviews": {
+      "rating": 4.0,
+      "count": 36,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Best value for money in this price range.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-059",
+    "name": "Gaming Console 1",
+    "category": "Electronics",
+    "price": 411.99,
+    "image_url": "https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=500",
+    "description": "Latest model of gaming console 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 5,
+    "reviews": {
+      "rating": 4.8,
+      "count": 90,
+      "comments": [
+        "Best value for money in this price range.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-060",
+    "name": "Wireless Charger 1",
+    "category": "Electronics",
+    "price": 28.49,
+    "image_url": "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=500",
+    "description": "Latest model of wireless charger 1 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 20,
+    "reviews": {
+      "rating": 4.1,
+      "count": 213,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-061",
+    "name": "Mechanical Keyboard 1",
+    "category": "Electronics",
+    "price": 87.29,
+    "image_url": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=500",
+    "description": "Latest model of mechanical keyboard 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 14,
+    "reviews": {
+      "rating": 4.6,
+      "count": 178,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-062",
+    "name": "Ergonomic Mouse 1",
+    "category": "Electronics",
+    "price": 59.39,
+    "image_url": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500",
+    "description": "Latest model of ergonomic mouse 1 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 21,
+    "reviews": {
+      "rating": 4.8,
+      "count": 138,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Best value for money in this price range.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-063",
+    "name": "USB-C Hub 1",
+    "category": "Electronics",
+    "price": 40.39,
+    "image_url": "https://images.unsplash.com/photo-1468495244122-4a67b8a83a54?w=500",
+    "description": "Latest model of usb-c hub 1 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.1,
+      "count": 167,
+      "comments": [
+        "Best value for money in this price range.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-064",
+    "name": "Smart Home Camera 1",
+    "category": "Electronics",
+    "price": 82.39,
+    "image_url": "https://images.unsplash.com/photo-1557324218-8f68383e3d4b?w=500",
+    "description": "Latest model of smart home camera 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 8,
+    "reviews": {
+      "rating": 4.2,
+      "count": 210,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Incredible performance and battery life.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-065",
+    "name": "Streaming Stick 4K 1",
+    "category": "Electronics",
+    "price": 47.49,
+    "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
+    "description": "Latest model of streaming stick 4k 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 16,
+    "reviews": {
+      "rating": 4.6,
+      "count": 47,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Best value for money in this price range."
+      ]
+    }
+  },
+  {
+    "id": "PROD-066",
+    "name": "External SSD 1TB 1",
+    "category": "Electronics",
+    "price": 116.39,
+    "image_url": "https://images.unsplash.com/photo-1597872200319-3814424e83a7?w=500",
+    "description": "Latest model of external ssd 1tb 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.9,
+      "count": 123,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium.",
+        "Best value for money in this price range."
+      ]
+    }
+  },
+  {
+    "id": "PROD-067",
+    "name": "Power Bank 20000mAh 1",
+    "category": "Electronics",
+    "price": 34.64,
+    "image_url": "https://images.unsplash.com/photo-1609592424109-dd9892f1b17c?w=500",
+    "description": "Latest model of power bank 20000mah 1 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 6,
+    "reviews": {
+      "rating": 4.9,
+      "count": 72,
+      "comments": [
+        "Best value for money in this price range.",
+        "Incredible performance and battery life.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-068",
+    "name": "Fitness Tracker 1",
+    "category": "Electronics",
+    "price": 60.59,
+    "image_url": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500",
+    "description": "Latest model of fitness tracker 1 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.4,
+      "count": 214,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-069",
+    "name": "Digital Camera 1",
+    "category": "Electronics",
+    "price": 566.49,
+    "image_url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+    "description": "Latest model of digital camera 1 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 1,
+    "reviews": {
+      "rating": 4.3,
+      "count": 162,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-070",
+    "name": "Smart Thermostat 1",
+    "category": "Electronics",
+    "price": 170.99,
+    "image_url": "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=500",
+    "description": "Latest model of smart thermostat 1 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 25,
+    "reviews": {
+      "rating": 4.2,
+      "count": 73,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-071",
+    "name": "Smart LED TV 55\" 2",
+    "category": "Electronics",
+    "price": 436.49,
+    "image_url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500",
+    "description": "Latest model of smart led tv 55\" 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 24,
+    "reviews": {
+      "rating": 4.4,
+      "count": 83,
+      "comments": [
+        "Best value for money in this price range.",
+        "Very satisfied, does exactly what is described.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-072",
+    "name": "Wireless Headphones 2",
+    "category": "Electronics",
+    "price": 98.99,
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    "description": "Latest model of wireless headphones 2 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 11,
+    "reviews": {
+      "rating": 4.3,
+      "count": 60,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-073",
+    "name": "Bluetooth Speaker 2",
+    "category": "Electronics",
+    "price": 50.49,
+    "image_url": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    "description": "Latest model of bluetooth speaker 2 with high performance and durability.",
+    "color": "White",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 4.0,
+      "count": 86,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Very satisfied, does exactly what is described.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-074",
+    "name": "Smartwatch v2 2",
+    "category": "Electronics",
+    "price": 205.99,
+    "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    "description": "Latest model of smartwatch v2 2 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 19,
+    "reviews": {
+      "rating": 5.0,
+      "count": 237,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-075",
+    "name": "Noise Cancelling Earbuds 2",
+    "category": "Electronics",
+    "price": 123.49,
+    "image_url": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",
+    "description": "Latest model of noise cancelling earbuds 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 18,
+    "reviews": {
+      "rating": 4.1,
+      "count": 79,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-076",
+    "name": "Laptop Pro 14\" 2",
+    "category": "Electronics",
+    "price": 969.99,
+    "image_url": "https://images.unsplash.com/photo-1496181130204-755241544e3f?w=500",
+    "description": "Latest model of laptop pro 14\" 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 22,
+    "reviews": {
+      "rating": 4.3,
+      "count": 179,
+      "comments": [
+        "Best value for money in this price range.",
+        "Incredible performance and battery life.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-077",
+    "name": "Tablet 10\" 2",
+    "category": "Electronics",
+    "price": 247.49,
+    "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
+    "description": "Latest model of tablet 10\" 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 12,
+    "reviews": {
+      "rating": 4.8,
+      "count": 16,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Sleek design, looks very premium.",
+        "Best value for money in this price range."
+      ]
+    }
+  },
+  {
+    "id": "PROD-078",
+    "name": "Smartphone 5G 2",
+    "category": "Electronics",
+    "price": 706.99,
+    "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+    "description": "Latest model of smartphone 5g 2 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 2,
+    "reviews": {
+      "rating": 4.3,
+      "count": 104,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium.",
+        "Best value for money in this price range."
+      ]
+    }
+  },
+  {
+    "id": "PROD-079",
+    "name": "Gaming Console 2",
+    "category": "Electronics",
+    "price": 411.99,
+    "image_url": "https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=500",
+    "description": "Latest model of gaming console 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 11,
+    "reviews": {
+      "rating": 4.5,
+      "count": 162,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-080",
+    "name": "Wireless Charger 2",
+    "category": "Electronics",
+    "price": 28.49,
+    "image_url": "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=500",
+    "description": "Latest model of wireless charger 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 4,
+    "reviews": {
+      "rating": 4.4,
+      "count": 80,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Best value for money in this price range.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-081",
+    "name": "Mechanical Keyboard 2",
+    "category": "Electronics",
+    "price": 87.29,
+    "image_url": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=500",
+    "description": "Latest model of mechanical keyboard 2 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 4,
+    "reviews": {
+      "rating": 4.1,
+      "count": 188,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Clear screen and super fast processor.",
+        "Best value for money in this price range."
+      ]
+    }
+  },
+  {
+    "id": "PROD-082",
+    "name": "Ergonomic Mouse 2",
+    "category": "Electronics",
+    "price": 59.39,
+    "image_url": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500",
+    "description": "Latest model of ergonomic mouse 2 with high performance and durability.",
+    "color": "Black",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 3.7,
+      "count": 164,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Clear screen and super fast processor.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-083",
+    "name": "USB-C Hub 2",
+    "category": "Electronics",
+    "price": 40.39,
+    "image_url": "https://images.unsplash.com/photo-1468495244122-4a67b8a83a54?w=500",
+    "description": "Latest model of usb-c hub 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 3,
+    "reviews": {
+      "rating": 4.2,
+      "count": 224,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-084",
+    "name": "Smart Home Camera 2",
+    "category": "Electronics",
+    "price": 82.39,
+    "image_url": "https://images.unsplash.com/photo-1557324218-8f68383e3d4b?w=500",
+    "description": "Latest model of smart home camera 2 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 21,
+    "reviews": {
+      "rating": 4.2,
+      "count": 64,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Incredible performance and battery life.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-085",
+    "name": "Streaming Stick 4K 2",
+    "category": "Electronics",
+    "price": 47.49,
+    "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
+    "description": "Latest model of streaming stick 4k 2 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 11,
+    "reviews": {
+      "rating": 4.0,
+      "count": 223,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Sleek design, looks very premium.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-086",
+    "name": "External SSD 1TB 2",
+    "category": "Electronics",
+    "price": 116.39,
+    "image_url": "https://images.unsplash.com/photo-1597872200319-3814424e83a7?w=500",
+    "description": "Latest model of external ssd 1tb 2 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 24,
+    "reviews": {
+      "rating": 4.8,
+      "count": 145,
+      "comments": [
+        "Incredible performance and battery life.",
+        "Very satisfied, does exactly what is described.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-087",
+    "name": "Power Bank 20000mAh 2",
+    "category": "Electronics",
+    "price": 34.64,
+    "image_url": "https://images.unsplash.com/photo-1609592424109-dd9892f1b17c?w=500",
+    "description": "Latest model of power bank 20000mah 2 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.9,
+      "count": 74,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-088",
+    "name": "Fitness Tracker 2",
+    "category": "Electronics",
+    "price": 60.59,
+    "image_url": "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500",
+    "description": "Latest model of fitness tracker 2 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 14,
+    "reviews": {
+      "rating": 4.2,
+      "count": 173,
+      "comments": [
+        "Best value for money in this price range.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-089",
+    "name": "Digital Camera 2",
+    "category": "Electronics",
+    "price": 566.49,
+    "image_url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+    "description": "Latest model of digital camera 2 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.3,
+      "count": 101,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Incredible performance and battery life.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-090",
+    "name": "Smart Thermostat 2",
+    "category": "Electronics",
+    "price": 170.99,
+    "image_url": "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?w=500",
+    "description": "Latest model of smart thermostat 2 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 15,
+    "reviews": {
+      "rating": 4.3,
+      "count": 53,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-091",
+    "name": "Smart LED TV 55\" 3",
+    "category": "Electronics",
+    "price": 436.49,
+    "image_url": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500",
+    "description": "Latest model of smart led tv 55\" 3 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.7,
+      "count": 219,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Incredible performance and battery life.",
+        "Best value for money in this price range."
+      ]
+    }
+  },
+  {
+    "id": "PROD-092",
+    "name": "Wireless Headphones 3",
+    "category": "Electronics",
+    "price": 98.99,
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    "description": "Latest model of wireless headphones 3 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 3,
+    "reviews": {
+      "rating": 4.3,
+      "count": 142,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Clear screen and super fast processor.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-093",
+    "name": "Bluetooth Speaker 3",
+    "category": "Electronics",
+    "price": 50.49,
+    "image_url": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    "description": "Latest model of bluetooth speaker 3 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 6,
+    "reviews": {
+      "rating": 4.6,
+      "count": 200,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-094",
+    "name": "Smartwatch v2 3",
+    "category": "Electronics",
+    "price": 205.99,
+    "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    "description": "Latest model of smartwatch v2 3 with high performance and durability.",
+    "color": "Black",
+    "in_stock": true,
+    "stock_count": 2,
+    "reviews": {
+      "rating": 4.5,
+      "count": 209,
+      "comments": [
+        "Best value for money in this price range.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-095",
+    "name": "Noise Cancelling Earbuds 3",
+    "category": "Electronics",
+    "price": 123.49,
+    "image_url": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",
+    "description": "Latest model of noise cancelling earbuds 3 with high performance and durability.",
+    "color": "Black",
+    "in_stock": false,
+    "stock_count": 0,
+    "reviews": {
+      "rating": 4.2,
+      "count": 170,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  },
+  {
+    "id": "PROD-096",
+    "name": "Laptop Pro 14\" 3",
+    "category": "Electronics",
+    "price": 969.99,
+    "image_url": "https://images.unsplash.com/photo-1496181130204-755241544e3f?w=500",
+    "description": "Latest model of laptop pro 14\" 3 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 5,
+    "reviews": {
+      "rating": 4.6,
+      "count": 46,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Sleek design, looks very premium.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-097",
+    "name": "Tablet 10\" 3",
+    "category": "Electronics",
+    "price": 247.49,
+    "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500",
+    "description": "Latest model of tablet 10\" 3 with high performance and durability.",
+    "color": "Silver",
+    "in_stock": true,
+    "stock_count": 7,
+    "reviews": {
+      "rating": 4.7,
+      "count": 92,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Very satisfied, does exactly what is described."
+      ]
+    }
+  },
+  {
+    "id": "PROD-098",
+    "name": "Smartphone 5G 3",
+    "category": "Electronics",
+    "price": 706.99,
+    "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+    "description": "Latest model of smartphone 5g 3 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 17,
+    "reviews": {
+      "rating": 4.8,
+      "count": 231,
+      "comments": [
+        "Sleek design, looks very premium.",
+        "Clear screen and super fast processor."
+      ]
+    }
+  },
+  {
+    "id": "PROD-099",
+    "name": "Gaming Console 3",
+    "category": "Electronics",
+    "price": 411.99,
+    "image_url": "https://images.unsplash.com/photo-1605901309584-818e25960a8f?w=500",
+    "description": "Latest model of gaming console 3 with high performance and durability.",
+    "color": "Gray",
+    "in_stock": true,
+    "stock_count": 5,
+    "reviews": {
+      "rating": 4.5,
+      "count": 169,
+      "comments": [
+        "Very satisfied, does exactly what is described.",
+        "Best value for money in this price range.",
+        "Incredible performance and battery life."
+      ]
+    }
+  },
+  {
+    "id": "PROD-100",
+    "name": "Wireless Charger 3",
+    "category": "Electronics",
+    "price": 28.49,
+    "image_url": "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=500",
+    "description": "Latest model of wireless charger 3 with high performance and durability.",
+    "color": "White",
+    "in_stock": true,
+    "stock_count": 9,
+    "reviews": {
+      "rating": 4.5,
+      "count": 49,
+      "comments": [
+        "Clear screen and super fast processor.",
+        "Sleek design, looks very premium."
+      ]
+    }
+  }
+]

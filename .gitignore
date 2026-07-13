@@ -1,0 +1,9 @@
+# Binaries
+/commerce_agent
+/web_server
+
+# Logs
+*.log
+
+# Private env
+.env
