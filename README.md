@@ -220,5 +220,33 @@ During sandbox validation, attempts to register the `default-filter` template in
   `rpc error: code = InvalidArgument desc = The template ... was not found.`
 - **Template JSON Ready**: The local configuration template [model_armor_template.json](file:///usr/local/google/home/elhadik/commerce_poc/model_armor_template.json) is updated with both RAI filters, prompt injection prevention, and basic SDP PII filtering enabled, ready to be created in your production environment.
 
+---
+
+## 🗂️ Agent Registry Services Registration
+
+To enable centralized catalog discovery, governance, and name-based routing under the Gemini Enterprise Agent Platform, you can register this ADK Go agent instance within the Google Cloud **Agent Registry**.
+
+### 1. Register the Service via gcloud CLI
+Run the following command to publish and map your containerized Cloud Run agent endpoint to a unique name in the Agent Registry:
+
+```bash
+gcloud agent-registry services create luxury-commerce-agent \
+    --endpoint="https://commerce-poc-943928157761.us-central1.run.app" \
+    --location="us-central1" \
+    --description="ADK Go Luxury Shopping Concierge Agent with built-in PII and Prompt Safety filtering"
+```
+
+### 2. Expose the Agent Card (A2A Protocol)
+The Agent Registry uses the Agent2Agent (A2A) protocol schemas to introspect capabilities. Verify that the agent container's health and schema specs endpoints are reachable:
+*   **Introspection Endpoint**: `GET https://commerce-poc-943928157761.us-central1.run.app/api/apps/commerce_agent/metadata`
+
+### 3. Retrieve Registered Service Details
+To inspect the registry properties and status:
+```bash
+gcloud agent-registry services describe luxury-commerce-agent \
+    --location="us-central1"
+```
+
+
 
 

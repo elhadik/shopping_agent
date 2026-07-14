@@ -80,7 +80,7 @@ func filterPromptWithModelArmor(ctx context.Context, projectID, location, templa
 	if location == "global" {
 		endpoint = "modelarmor.googleapis.com:443"
 	} else {
-		endpoint = fmt.Sprintf("%s-modelarmor.googleapis.com:443", location)
+		endpoint = fmt.Sprintf("modelarmor.%s.rep.googleapis.com:443", location)
 	}
 
 	client, err := modelarmor.NewClient(ctx, option.WithEndpoint(endpoint), option.WithTokenSource(
