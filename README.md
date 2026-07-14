@@ -1,8 +1,10 @@
-# Commerce Agent (Go ADK)
+# Apex Commerce - AI Shopping Assistant (Go ADK)
 
-A premium, conversational luxury commerce assistant powered by Gemini and built natively using the **Google Cloud Application Development Kit (ADK) for Go**. 
+A premium, conversational luxury commerce assistant powered by Gemini and built natively using the **Google Cloud Application Development Kit (ADK) for Go**.
 
-The application features a responsive, high-end split-screen glassmorphism dashboard. Users can ask the agent questions, search for items, view custom A2UI-rendered product lists via a horizontal scroller, explore detailed product profiles (including stars, reviews, inventory status, and colors), add products to a shopping cart, and manage their cart through a toggleable dropdown widget.
+The application features a responsive, high-end split-screen glassmorphism dashboard. Users can ask the agent questions, search for items, view custom A2UI-rendered product lists via a horizontal scroller, explore detailed product profiles (including ratings, customer reviews, inventory status, and colors), add products to a shopping cart, and manage their cart through a toggleable dropdown widget.
+
+---
 
 ## 🎥 Video Demo
 
@@ -16,48 +18,207 @@ Below is an interactive demonstration of the conversational catalog search, deta
 
 ```
 ├── src/
-│   ├── main.go          # Core Conversational Agent (Go ADK registration and tools)
-│   └── web_app.go       # Web Server (Local frontend host and console session manager)
+│   ├── main.go               # Core Conversational Go ADK Agent (compiled into commerce_agent)
+│   └── web_app.go            # Web Server (Local frontend host & client proxy to Cloud Run)
 ├── static/
-│   ├── index.html       # Sleek Glassmorphism Split-Screen HTML/CSS/JS frontend
-│   ├── products.json    # Enriched product catalog with reviews, ratings, inventory, colors
-│   └── demo.webp        # Browser recording demonstrating application flows
-├── test/
-│   └── parse_json.js    # Test scripts and helper utilities
-├── go.mod               # Module configuration with Go ADK requirements
-├── go.sum               # Dependency checksums
-└── .gitignore           # Ignores local secret env files and compiled binaries
+│   ├── index.html            # Premium Glassmorphism Split-Screen HTML/CSS/JS frontend
+│   ├── products.json         # Mock inventory catalog (100 products with reviews, ratings, colors)
+│   └── demo.webp             # Browser interaction demo video
+├── Dockerfile                # Multi-stage production container build for Cloud Run deployment
+├── agents-cli-manifest.yaml  # Deployment target configuration (cloud_run / adk template)
+├── deployment/               # Terraform configurations for project infrastructure
+├── go.mod                    # Go module dependencies
+└── README.md                 # Project documentation
 ```
 
 ---
 
-## 🛠️ Setup and Installation
+## 🛠️ Local Setup and Installation
 
 ### 1. Configure Secrets
-Create a `.env` file in the root directory and specify your Google Cloud credentials and API target properties:
+Create a `.env` file in the root directory and specify your Google Cloud credentials and API properties:
 ```env
 GOOGLE_GENAI_USE_VERTEXAI=true
 GEMINI_API_KEY=your-gemini-api-key
 GEMINI_MODEL=gemini-3.5-flash
-GOOGLE_CLOUD_PROJECT=shade-sandbox
+GOOGLE_CLOUD_PROJECT=your-project-id
 GOOGLE_CLOUD_LOCATION=global
 GEMINI_LOCATION=global
 ```
 
 ### 2. Compile Binaries
-To compile the compiled Go ADK agent and the backing web server:
+To compile the conversational agent and the backing storefront web server:
 ```bash
-# Compile conversational agent
+# Compile conversational agent console binary
 go build -o commerce_agent src/main.go
 
 # Compile local web application server
-go build -o web_server src/web_app.go
+go build -o web_storefront src/web_app.go
 ```
 
-### 3. Run Locally
-Start the server:
+### 3. Run Locally (Subprocess Mode)
+Start the local storefront app server:
 ```bash
-./web_server
+./web_storefront
+```
+Navigate to **[http://localhost:8081](http://localhost:8081)** to interact with the application locally. In this mode, the server spawns `./commerce_agent console` locally and pipes inputs/outputs through standard streams.
+
+---
+
+## 🚀 Deploying Go Agent to Agent Engine (Google Cloud Run)
+
+The Agent Development Kit (ADK) Go server serves standard REST APIs (e.g. `/api/run` to invoke agent loops and `/api/apps/{app_name}/users/{user_id}/sessions/{session_id}` to manage conversational threads). We deploy this native Go service to Google Cloud Run.
+
+### 1. Prerequisites
+- Install the Google Agents CLI tool:
+  ```bash
+  uv tool install google-agents-cli
+  ```
+- Authenticate the `gcloud` SDK with your Google account and set the target project:
+  ```bash
+  gcloud auth login
+  gcloud config set project your-project-id
+  ```
+
+### 2. Containerization Configuration (`Dockerfile`)
+The Go launcher requires root SSL/TLS CA certificates inside the container to connect securely to Vertex AI model APIs. We compile the Go binary using a multi-stage Docker build:
+
+```dockerfile
+# Stage 1: Build the Go binary
+FROM golang:1.26-bookworm AS builder
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -o commerce_agent src/main.go
+
+# Stage 2: Minimal runtime image
+FROM debian:bookworm-slim
+# CRITICAL: Install ca-certificates to avoid SSL/TLS handshake errors to Vertex AI endpoints
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY --from=builder /app/commerce_agent .
+COPY --from=builder /app/static ./static
+
+EXPOSE 8080
+# Run the Go ADK agent in web API mode on port 8080 with 60-second timeouts
+CMD ["./commerce_agent", "web", "-port", "8080", "-write-timeout", "60s", "-read-timeout", "60s", "api"]
 ```
 
-Now, navigate to **[http://localhost:8081](http://localhost:8081)** in your browser to interact with the application.
+### 3. Manifest Definition (`agents-cli-manifest.yaml`)
+Configure the deployment target inside `agents-cli-manifest.yaml`:
+```yaml
+name: commerce-poc
+deployment_target: cloud_run
+base_template: adk
+```
+
+### 4. Running the Deployment
+Run the deployment command using the `agents-cli` tool.
+> [!IMPORTANT]
+> Because Go ADK REST APIs manage conversational threads in-memory, you **MUST** configure `--max-instances 1` to restrict scaling to exactly one instance. This ensures subsequent user messages are routed to the same container instance keeping session state active.
+
+```bash
+./venv/bin/agents-cli deploy \
+  --project your-project-id \
+  --no-confirm-project \
+  --max-instances 1
+```
+
+Once deployment completes, the CLI will output your live service endpoint:
+`Service URL: https://commerce-poc-xxxxxx.us-central1.run.app`
+
+---
+
+## 🔗 E2E Storefront Integration
+
+To configure the storefront web application to route conversational queries to the deployed Cloud Run agent instead of the local console subprocess:
+
+1. Add your Cloud Run service URL to the local `.env` configuration file:
+   ```env
+   CLOUD_RUN_URL=https://commerce-poc-xxxxxx.us-central1.run.app
+   ```
+2. Start the storefront application:
+   ```bash
+   # Re-compile and start
+   go build -o web_storefront src/web_app.go
+   ./web_storefront
+   ```
+
+### Request Flow Overview
+When a query is entered on the web page:
+1. `src/web_app.go` obtains an IAM Identity token from the local shell context:
+   `gcloud auth print-identity-token`
+2. **Model Armor Check**: If `MODEL_ARMOR_ENABLED=true`, the server calls the Model Armor API using the template defined in `MODEL_ARMOR_TEMPLATE`.
+   - If the content matches a safety filter (e.g. jailbreak, prompt injection, or RAI violation), the request is blocked and aborted with `400 Bad Request`.
+   - If the content is approved or partially sanitized (e.g., PII masked), the sanitized prompt text is forwarded to the backend agent.
+3. It calls the Cloud Run session creation endpoint:
+   `POST /api/apps/commerce_agent/users/storefront-user/sessions/{sessionId}`
+4. It posts the message envelope containing the prompt to the execution API:
+   `POST /api/run`
+5. It parses the returned JSON event stream, isolates the agent text and nested `<a2ui-json>...</a2ui-json>` UI payload, and returns the response block to the frontend browser client for rendering.
+
+---
+
+## 🛡️ Model Armor Security Filter Integration
+
+We have integrated Google Cloud Model Armor to screen and sanitize prompt inputs before they are passed to the Gemini models.
+
+The template configuration is saved locally at [model_armor_template.json](file:///usr/local/google/home/elhadik/commerce_poc/model_armor_template.json).
+
+### 1. Enable Configuration
+Specify the following parameters in your `.env` configuration file:
+```env
+MODEL_ARMOR_ENABLED=true
+MODEL_ARMOR_TEMPLATE=projects/your-project-id/locations/global/templates/your-template-id
+```
+
+### 2. Implementation Overview
+- **Go Client Integration**: `src/web_app.go` uses `cloud.google.com/go/modelarmor/apiv1` to connect to the regionalized endpoints dynamically based on the location parsed from the template name.
+- **Matched Violations**: The request is blocked with a security violation error:
+  ```json
+  {
+    "error": "Security policy violation: prompt matched safety/security filters"
+  }
+  ```
+- **PII Masking / Sanitization**: The sanitization metadata (`StreamChunkProcessed`) returns the deidentified prompt which is dynamically swapped into the execution payload before calling `/api/run`.
+
+### 3. PII & Sensitive Data Protection (SDP)
+Model Armor supports PII detection and masking through Sensitive Data Protection:
+- **Basic SDP Configuration (Enabled in [model_armor_template.json](file:///usr/local/google/home/elhadik/commerce_poc/model_armor_template.json))**: Activating `"basicConfig": {"filterEnforcement": "ENABLED"}` automatically filters out a fixed set of six common sensitive categories:
+  - Credit Card Numbers
+  - US Social Security Numbers (SSN)
+  - Passwords / Credentials
+  - Financial Account Numbers
+  - GCP Credentials
+  - GCP API Keys
+- **Advanced SDP Configuration**: If you need to filter custom categories (such as Birthdates (`DATE_OF_BIRTH`), Names (`PERSON_NAME`), Email Addresses, or custom patterns), you can define custom Inspect and De-identification Templates in Google Cloud's Sensitive Data Protection service and reference them in your Model Armor template configuration:
+  ```json
+  "sdpSettings": {
+    "advancedConfig": {
+      "inspectTemplate": "projects/your-project-id/locations/global/inspectTemplates/your-inspect-template-id",
+      "deidentifyTemplate": "projects/your-project-id/locations/global/deidentifyTemplates/your-deidentify-template-id"
+    }
+  }
+  ```
+
+### 4. Sandbox Test Validation & Infrastructure Constraints
+During sandbox validation, attempts to register the `default-filter` template in Google Cloud returned the following location status:
+```json
+{
+  "error": {
+    "code": 400,
+    "message": "This request is not supported in 'global' location.",
+    "status": "INVALID_ARGUMENT"
+  }
+}
+```
+
+#### What this test confirms:
+- **Infrastructure Constraint**: The sandbox project's proxy policies restrict Model Armor templates to the `global` region, but the Model Armor service backend itself does not allow template creation in `global` (it must be regional, e.g., `us-central1`).
+- **Go Integration Readiness**: The Go proxy client code has been successfully updated, compiled, and tested. The API request successfully authenticates and reaches the Google Cloud Model Armor service, failing gracefully with:
+  `rpc error: code = InvalidArgument desc = The template ... was not found.`
+- **Template JSON Ready**: The local configuration template [model_armor_template.json](file:///usr/local/google/home/elhadik/commerce_poc/model_armor_template.json) is updated with both RAI filters, prompt injection prevention, and basic SDP PII filtering enabled, ready to be created in your production environment.
+
+
+

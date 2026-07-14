@@ -1128,10 +1128,248 @@
             }
         }
 
-        @media (max-width: 480px) {
-            .footer-columns {
-                grid-template-columns: 1fr;
-            }
+        /* LEFT SIDEBAR (Sessions history) */
+        .sidebar {
+            width: 0;
+            opacity: 0;
+            display: none;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-direction: column;
+            height: 100%;
+            z-index: 8;
+        }
+        
+        .sidebar.active {
+            width: 260px;
+            opacity: 1;
+            display: flex;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sidebar-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: var(--red-error);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: opacity 0.2s;
+        }
+        
+        .logout-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .new-chat-btn {
+            margin: 16px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .new-chat-btn:hover {
+            background-color: var(--brand-purple);
+            border-color: var(--brand-purple);
+        }
+        
+        .sessions-list-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .session-item {
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .session-item:hover, .session-item.active {
+            background-color: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        
+        .session-item.active {
+            border-left: 3px solid var(--brand-purple);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+        
+        .session-id {
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .session-time {
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        /* LOGIN MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(11, 11, 30, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .login-modal {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-light);
+            width: 90%;
+            max-width: 360px;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+        
+        .close-modal-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .close-modal-btn:hover {
+            color: var(--brand-purple);
+        }
+        
+        .login-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--bg-dark);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        
+        .login-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .login-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .login-input {
+            padding: 10px 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            background-color: var(--bg-gray);
+            font-family: inherit;
+            color: var(--text-dark);
+            transition: border-color 0.2s;
+        }
+        
+        .login-input:focus {
+            border-color: var(--brand-purple);
+            background-color: var(--bg-light);
+        }
+        
+        .login-submit-btn {
+            background-color: var(--brand-purple);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+        
+        .login-submit-btn:hover {
+            background-color: var(--brand-purple-hover);
+        }
+        
+        .login-error-msg {
+            color: var(--red-error);
+            font-size: 12px;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+            background-color: rgba(239, 68, 68, 0.05);
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        .action-icon-btn.logged-in {
+            color: var(--brand-purple);
+            background-color: rgba(96, 88, 255, 0.08);
+            border-radius: 8px;
+            border: 1px solid rgba(96, 88, 255, 0.2);
         }
     </style>
 </head>
@@ -1180,7 +1418,7 @@
                     </div>
                 </div>
 
-                <button class="action-icon-btn" title="Account / Profile">👤</button>
+                <button class="action-icon-btn" title="Account / Profile" id="profile-btn">👤</button>
                 <button class="contact-btn">Contact Us</button>
             </div>
         </nav>
@@ -1194,6 +1432,20 @@
     <!-- Main Workspace -->
     <main class="workspace" id="workspace-container">
         
+        <!-- Left Sidebar (Sessions list) -->
+        <aside class="sidebar" id="sidebar-panel">
+            <div class="sidebar-header">
+                <span class="sidebar-title">My Chats</span>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+            <button class="new-chat-btn" id="new-chat-btn">
+                <span>➕</span> New Chat
+            </button>
+            <div class="sessions-list-container" id="sessions-list">
+                <!-- Session items dynamically rendered -->
+            </div>
+        </aside>
+
         <!-- Main Content Panel (Products + Chat box vertically stacked) -->
         <section class="main-content-panel" id="main-content-section">
             
@@ -1651,8 +1903,10 @@
             micBtn.style.display = 'none';
         }
 
-        // Form Submit
-        const chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+        // Login & Sessions State
+        let loggedInUser = null;
+        let isLoggedIn = false;
+        let chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
 
         chatForm.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -1679,7 +1933,11 @@
                 const response = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: messageText, sessionId: chatSessionId })
+                    body: JSON.stringify({ 
+                        message: messageText, 
+                        sessionId: chatSessionId, 
+                        userId: isLoggedIn ? loggedInUser : "" 
+                    })
                 });
                 
                 const data = await response.json();
@@ -1701,6 +1959,9 @@
                 progress.style.display = 'none';
                 chatInput.disabled = false;
                 sendBtn.disabled = false;
+                if (isLoggedIn) {
+                    loadUserSessions();
+                }
                 chatInput.focus();
             }
         });
@@ -1765,6 +2026,200 @@
             chatMessages.appendChild(msgDiv);
             chatHistoryScroll.scrollTop = chatHistoryScroll.scrollHeight;
         }
+
+        // --- User Session and Login Flow Management ---
+        const profileBtn = document.getElementById('profile-btn');
+        const loginOverlay = document.getElementById('login-modal-overlay');
+        const closeLoginBtn = document.getElementById('close-login-btn');
+        const loginSubmitBtn = document.getElementById('login-submit-btn');
+        const loginUsernameInput = document.getElementById('login-username');
+        const loginPasswordInput = document.getElementById('login-password');
+        const loginErrorMsg = document.getElementById('login-error');
+        
+        const sidebarPanel = document.getElementById('sidebar-panel');
+        const logoutBtn = document.getElementById('logout-btn');
+        const newChatBtn = document.getElementById('new-chat-btn');
+        
+        profileBtn.addEventListener('click', () => {
+            if (isLoggedIn) {
+                // Show a quick confirm dialog for logout
+                if (confirm("Would you like to logout?")) {
+                    performLogout();
+                }
+            } else {
+                // Clear inputs
+                loginUsernameInput.value = '';
+                loginPasswordInput.value = '';
+                loginErrorMsg.style.display = 'none';
+                loginOverlay.classList.add('active');
+            }
+        });
+
+        closeLoginBtn.addEventListener('click', () => {
+            loginOverlay.classList.remove('active');
+        });
+
+        loginSubmitBtn.addEventListener('click', performLogin);
+        loginPasswordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performLogin();
+        });
+
+        function performLogin() {
+            const username = loginUsernameInput.value.trim();
+            const password = loginPasswordInput.value.trim();
+            
+            if (username === 'test' && password === 'test') {
+                isLoggedIn = true;
+                loggedInUser = 'test';
+                
+                // Update UI state
+                loginOverlay.classList.remove('active');
+                profileBtn.classList.add('logged-in');
+                sidebarPanel.classList.add('active');
+                
+                // Start a fresh chat session for this logged-in session
+                chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+                chatMessages.innerHTML = '';
+                
+                // Welcome user
+                addMessage(`Welcome ${loggedInUser}! You are now logged in. Your previous conversations are loaded in the sidebar.`, 'agent');
+                
+                loadUserSessions();
+            } else {
+                loginErrorMsg.style.display = 'block';
+            }
+        }
+
+        function performLogout() {
+            isLoggedIn = false;
+            loggedInUser = null;
+            
+            // Reset UI state
+            profileBtn.classList.remove('logged-in');
+            sidebarPanel.classList.remove('active');
+            
+            // Start fresh guest session
+            chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+            chatMessages.innerHTML = '';
+            
+            addMessage("You have logged out. Experiencing catalog search as a guest.", "agent");
+        }
+
+        logoutBtn.addEventListener('click', performLogout);
+
+        newChatBtn.addEventListener('click', () => {
+            chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+            chatMessages.innerHTML = '';
+            
+            // Update UI list highlight
+            document.querySelectorAll('.session-item').forEach(item => item.classList.remove('active'));
+            
+            addMessage("Started a new conversation session.", "agent");
+        });
+
+        async function loadUserSessions() {
+            if (!isLoggedIn) return;
+            const sessionListDiv = document.getElementById('sessions-list');
+            sessionListDiv.innerHTML = '<div style="color: #9ca3af; font-size: 11px; padding: 10px; text-align: center;">Loading chats...</div>';
+            
+            try {
+                const response = await fetch(`/api/sessions?userId=${loggedInUser}`);
+                const sessions = await response.json();
+                
+                if (!sessions || sessions.length === 0) {
+                    sessionListDiv.innerHTML = '<div style="color: #9ca3af; font-size: 11px; padding: 16px; text-align: center;">No previous chats.</div>';
+                    return;
+                }
+                
+                sessionListDiv.innerHTML = sessions.map(sess => {
+                    const dateStr = new Date(sess.lastUpdateTime * 1000).toLocaleString([], {month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'});
+                    const isActive = sess.id === chatSessionId;
+                    return `
+                        <div class="session-item ${isActive ? 'active' : ''}" onclick="selectSession('${sess.id}')">
+                            <span class="session-id" title="${sess.id}">${sess.id}</span>
+                            <span class="session-time">${dateStr}</span>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error("Failed to load user sessions:", err);
+                sessionListDiv.innerHTML = '<div style="color: #ef4444; font-size: 11px; padding: 10px; text-align: center;">Failed to load chats.</div>';
+            }
+        }
+
+        async function selectSession(sessionId) {
+            chatSessionId = sessionId;
+            
+            // Highlight selected item in list
+            document.querySelectorAll('.session-item').forEach(item => {
+                const idSpan = item.querySelector('.session-id');
+                if (idSpan && idSpan.textContent === sessionId) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Clear chat bubbles window
+            chatMessages.innerHTML = '';
+            
+            // Show thinking progress loader
+            progress.style.display = 'block';
+            
+            try {
+                // Fetch detailed session (with events history)
+                const response = await fetch(`/api/sessions/${sessionId}?userId=${loggedInUser}`);
+                if (!response.ok) throw new Error("Failed to load session details");
+                const sessionData = await response.json();
+                
+                // Render history events
+                if (sessionData && sessionData.events) {
+                    sessionData.events.forEach(ev => {
+                        if (ev.author === "user" && ev.content && ev.content.parts) {
+                            const text = ev.content.parts.map(p => p.text).join('\n');
+                            addMessage(text, 'user');
+                        } else if (ev.author !== "user" && ev.content && ev.content.parts) {
+                            const text = ev.content.parts.map(p => p.text).join('\n');
+                            // Check if it has A2UI block embedded
+                            let parsedText = text;
+                            let a2uiBlock = null;
+                            const arrayStart = text.indexOf("<a2ui-json>");
+                            const arrayEnd = text.indexOf("</a2ui-json>");
+                            if (arrayStart !== -1 && arrayEnd !== -1 && arrayEnd > arrayStart) {
+                                parsedText = text.substring(0, arrayStart) + text.substring(arrayEnd + 12);
+                                a2uiBlock = text.substring(arrayStart, arrayEnd + 12);
+                            }
+                            addMessage(parsedText, 'agent', a2uiBlock);
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error("Failed to load session history:", err);
+                addErrorMessage("Load Error", "Failed to retrieve conversation history from the server.");
+            } finally {
+                progress.style.display = 'none';
+            }
+        }
     </script>
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal-overlay">
+        <div class="login-modal">
+            <button class="close-modal-btn" id="close-login-btn">✕</button>
+            <h3 class="login-title">Sign In</h3>
+            <div class="login-error-msg" id="login-error">Invalid username or password.</div>
+            
+            <div class="login-form-group">
+                <label class="login-label" for="login-username">Username</label>
+                <input class="login-input" type="text" id="login-username" placeholder="Enter username">
+            </div>
+            
+            <div class="login-form-group">
+                <label class="login-label" for="login-password">Password</label>
+                <input class="login-input" type="password" id="login-password" placeholder="Enter password">
+            </div>
+            
+            <button class="login-submit-btn" id="login-submit-btn">Login</button>
+        </div>
+    </div>
 </body>
 </html>
