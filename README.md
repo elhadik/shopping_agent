@@ -200,9 +200,27 @@ The container handles standard A2A route templates:
 
 ---
 
+## 🎨 Agent-to-User Interface (A2UI) Integration
+
+To deliver premium interactive shopping features (like horizontal scrolling product carousels with imagery, custom pricing tags, ratings, and active "Add to Cart" buttons), the storefront UI utilizes the Google Cloud **Agent-to-User Interface (A2UI)** structured format.
+
+### 1. Payload Definition in Go ADK
+In [src/main.go](file:///usr/local/google/home/elhadik/commerce_poc/src/main.go), when the agent locates matches in the inventory catalog, it returns a custom structured JSON card payload enclosed inside `<a2ui-json>...</a2ui-json>` markdown blocks. This allows the LLM to stream conversational text alongside structured visual elements.
+
+### 2. Frontend Rendering Logic
+In [static/index.html](file:///usr/local/google/home/elhadik/commerce_poc/static/index.html), the JavaScript event parser listens for the `<a2ui-json>` delimiters during the SSE response stream, extracts the raw JSON text, and dynamically injects the HTML layout representing the luxury catalog cards directly into the active chat message list.
+
+> [!NOTE]
+> **Official Google Cloud Reference**: For details on card schemas, structured UI specifications, and client-side rendering best practices, refer to the [Vertex AI Agent Engine A2UI User Experience Guide](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/a2ui).
+
+---
+
 ## 🛡️ Model Armor Security Filter Integration
 
 We have integrated Google Cloud Model Armor to screen and sanitize prompt inputs before they are passed to the Gemini models.
+
+> [!NOTE]
+> **Official Google Cloud Reference**: For detailed filter types, policy customization guidelines, and API setup instructions, refer to the [Vertex AI Model Armor Safety controls guide](https://cloud.google.com/vertex-ai/generative-ai/docs/model-armor/overview).
 
 The template configuration is saved locally at [model_armor_template.json](file:///usr/local/google/home/elhadik/commerce_poc/model_armor_template.json).
 
