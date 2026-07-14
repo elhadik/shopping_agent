@@ -137,6 +137,10 @@ Run the deployment command using the `agents-cli` tool:
 Once deployment completes, the CLI will output your live Reasoning Engine resource name:
 `projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID`
 
+Once successfully deployed, the microservice is visible inside the Google Cloud Agent Platform Deployments dashboard:
+
+![GCP Agent Runtime Deployment](static/agent_deployment_detail.png)
+
 ---
 
 ## 🔗 E2E Storefront Integration
@@ -162,6 +166,10 @@ In production architectures, resolving agents via the Agent Registry is highly p
    go build -o web_storefront src/web_app.go
    ./web_storefront
    ```
+
+The registered agent entry is visible in the Google Cloud Agent Registry dashboard:
+
+![GCP Agent Registry detail overview](static/agent_registry_detail.png)
 
 ### Request Flow Overview
 When a query is entered on the web page:
