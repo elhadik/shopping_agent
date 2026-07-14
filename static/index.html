@@ -7,24 +7,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Commerce.com Brand Theme Colors */
-            --brand-purple: #6058ff;
-            --brand-purple-hover: #4d46e5;
-            --brand-lime: #ccff00;
-            --bg-light: #ffffff;
-            --bg-gray: #f9fafb;
-            --bg-dark: #0b0b1e;
-            --text-dark: #1f2937;
-            --text-muted: #6b7280;
+            /* Commerce.com Obsidian Neon Theme Colors */
+            --brand-purple: #7c3aed;
+            --brand-purple-hover: #9333ea;
+            --brand-lime: #06b6d4; /* Neon Teal */
+            --brand-glow: rgba(124, 58, 237, 0.4);
+            --bg-light: #121225; /* Frosted dark panels */
+            --bg-gray: #080810; /* Main dark mode background */
+            --bg-dark: #06060c; /* Deep obsidian headers/footers */
+            --text-dark: #f3f4f6; /* White primary text */
+            --text-muted: #9ca3af; /* Gray secondary text */
             --text-light: #ffffff;
-            --border-light: #e5e7eb;
+            --border-light: rgba(255, 255, 255, 0.08); /* Frosted borders */
             --green-price: #10b981;
             --red-error: #ef4444;
             --orange-star: #fbbf24;
-            --chat-bubble-user: var(--brand-purple);
-            --chat-bubble-agent: #f3f4f6;
-            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
-            --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+            --chat-bubble-user: linear-gradient(135deg, #7c3aed, #06b6d4);
+            --chat-bubble-agent: rgba(255, 255, 255, 0.04);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --card-shadow-hover: 0 0 20px rgba(124, 58, 237, 0.25);
         }
 
         * {
@@ -38,15 +39,32 @@
             background-color: var(--bg-gray);
             color: var(--text-dark);
             height: 100vh;
+            min-width: 1200px; /* Enforce desktop viewport scaling only */
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
+        /* Custom Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.3);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(124, 58, 237, 0.6);
+        }
+
         /* HEADER */
         .header-container {
             width: 100%;
-            background-color: var(--bg-light);
+            background-color: var(--bg-dark);
             border-bottom: 1px solid var(--border-light);
             display: flex;
             flex-direction: column;
@@ -105,7 +123,7 @@
         .logo {
             font-size: 24px;
             font-weight: 700;
-            color: var(--bg-dark);
+            color: var(--text-light);
             text-decoration: none;
             display: flex;
             align-items: center;
@@ -352,7 +370,7 @@
             font-size: 18px;
             font-weight: 700;
             margin-bottom: 4px;
-            color: var(--bg-dark);
+            color: var(--text-light);
         }
 
         .section-desc {
@@ -382,6 +400,7 @@
         .product-card:hover {
             transform: translateY(-3px);
             box-shadow: var(--card-shadow-hover);
+            border-color: var(--brand-purple);
         }
 
         .img-container {
@@ -414,7 +433,7 @@
             font-size: 13px;
             font-weight: 600;
             margin-bottom: 4px;
-            color: var(--bg-dark);
+            color: var(--text-light);
             cursor: pointer;
             white-space: nowrap;
             overflow: hidden;
@@ -487,7 +506,7 @@
         .chat-header-title {
             font-weight: 600;
             font-size: 15px;
-            color: var(--bg-dark);
+            color: var(--text-light);
         }
 
         /* Progress Bar */
@@ -777,7 +796,7 @@
         .details-title {
             font-size: 18px;
             font-weight: 700;
-            color: var(--bg-dark);
+            color: var(--text-light);
         }
 
         .close-details-btn {
@@ -1075,58 +1094,6 @@
             color: var(--text-light);
         }
 
-        /* RESPONSIVE DESIGN */
-        @media (max-width: 1024px) {
-            .details-panel.active {
-                width: 50%;
-            }
-            .workspace.split .main-content-panel {
-                width: 50%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 12px 16px;
-            }
-
-            .top-nav {
-                display: none;
-            }
-
-            .main-nav {
-                padding: 12px 16px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .details-panel.active {
-                width: 100%;
-                position: absolute;
-                top: 0;
-                right: 0;
-                height: 100%;
-                z-index: 15;
-            }
-
-            .workspace.split .main-content-panel {
-                width: 100%;
-            }
-
-            .footer-columns {
-                grid-template-columns: 1fr 1fr;
-                gap: 24px;
-                padding: 0 16px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                gap: 16px;
-                text-align: center;
-            }
-        }
 
         /* LEFT SIDEBAR (Sessions history) */
         .sidebar {
