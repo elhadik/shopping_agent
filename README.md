@@ -227,18 +227,18 @@ During sandbox validation, attempts to register the `default-filter` template in
 To enable centralized catalog discovery, governance, and name-based routing under the Gemini Enterprise Agent Platform, you can register this ADK Go agent instance within the Google Cloud **Agent Registry**.
 
 ### 1. Register the Service via gcloud CLI
-Run the following command to publish and map your containerized Cloud Run agent endpoint to a unique name in the Agent Registry:
+Run the following command to register your deployed **Vertex AI Agent Engine (Reasoning Engine)** resource in the Agent Registry:
 
 ```bash
 gcloud agent-registry services create luxury-commerce-agent \
-    --endpoint="https://commerce-poc-943928157761.us-central1.run.app" \
+    --endpoint="https://us-central1-aiplatform.googleapis.com/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID" \
     --location="us-central1" \
-    --description="ADK Go Luxury Shopping Concierge Agent with built-in PII and Prompt Safety filtering"
+    --description="ADK Go Luxury Shopping Concierge Agent deployed on Vertex AI Agent Engine with active Model Armor safety controls"
 ```
 
 ### 2. Expose the Agent Card (A2A Protocol)
-The Agent Registry uses the Agent2Agent (A2A) protocol schemas to introspect capabilities. Verify that the agent container's health and schema specs endpoints are reachable:
-*   **Introspection Endpoint**: `GET https://commerce-poc-943928157761.us-central1.run.app/api/apps/commerce_agent/metadata`
+The Agent Registry utilizes the Agent2Agent (A2A) protocol schema to fetch details dynamically:
+*   **Introspection Endpoint**: `GET https://us-central1-aiplatform.googleapis.com/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID/metadata`
 
 ### 3. Retrieve Registered Service Details
 To inspect the registry properties and status:
