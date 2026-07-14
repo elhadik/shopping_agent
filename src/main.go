@@ -9,13 +9,21 @@ import (
 	"html/template"
 	"log"
 	"os"
+	"os/exec"
 	"strings"
+
+	modelarmor "cloud.google.com/go/modelarmor/apiv1"
+	modelarmorpb "cloud.google.com/go/modelarmor/apiv1/modelarmorpb"
+	"golang.org/x/oauth2"
+	"google.golang.org/api/option"
 
 	"google.golang.org/adk/v2/agent"
 	"google.golang.org/adk/v2/agent/llmagent"
 	"google.golang.org/adk/v2/cmd/launcher"
 	"google.golang.org/adk/v2/cmd/launcher/full"
+	"google.golang.org/adk/v2/runner"
 	"google.golang.org/adk/v2/model/gemini"
+	"google.golang.org/adk/v2/plugin"
 	"google.golang.org/adk/v2/tool"
 	"google.golang.org/adk/v2/tool/functiontool"
 	"google.golang.org/genai"
@@ -607,8 +615,140 @@ Always render product lists visually using the 'render_catalog_ui' tool.`
 		AgentLoader: agent.NewSingleLoader(commerceAgent),
 	}
 
+	// 6.5 Integrate Model Armor plugin if enabled
+	maPlugin, err := createModelArmorPlugin(ctx)
+	if err != nil {
+		log.Fatalf("Failed to initialize Model Armor plugin: %v", err)
+	}
+	if maPlugin != nil {
+		config.PluginConfig = runner.PluginConfig{
+			Plugins: []*plugin.Plugin{maPlugin},
+		}
+	}
+
 	l := full.NewLauncher()
 	if err := l.Execute(ctx, config, os.Args[1:]); err != nil {
 		log.Fatalf("Run failed: %v\n\n%s", err, l.CommandLineSyntax())
 	}
+}
+
+func createModelArmorPlugin(ctx context.Context) (*plugin.Plugin, error) {
+	if os.Getenv("MODEL_ARMOR_ENABLED") != "true" {
+		return nil, nil
+	}
+
+	templateName := os.Getenv("MODEL_ARMOR_TEMPLATE")
+	if templateName == "" {
+		return nil, fmt.Errorf("MODEL_ARMOR_TEMPLATE env var is not set")
+	}
+
+	// Extract project and location from template path to determine endpoint
+	parts := strings.Split(templateName, "/")
+	if len(parts) != 6 || parts[0] != "projects" || parts[2] != "locations" || parts[4] != "templates" {
+		return nil, fmt.Errorf("invalid MODEL_ARMOR_TEMPLATE format: %s", templateName)
+	}
+	location := parts[3]
+
+	var endpoint string
+	if location == "global" {
+		endpoint = "modelarmor.googleapis.com:443"
+	} else {
+		endpoint = fmt.Sprintf("modelarmor.%s.rep.googleapis.com:443", location)
+	}
+
+	var clientOpt option.ClientOption
+	// Check if gcloud is in the system PATH
+	_, err := exec.LookPath("gcloud")
+	if err == nil {
+		// Local development: use gcloud to fetch local access token
+		log.Println("[Model Armor Plugin] Local environment detected. Fetching access token via gcloud...")
+		accCmd := exec.Command("gcloud", "auth", "print-access-token")
+		accBytes, err := accCmd.Output()
+		if err != nil {
+			return nil, fmt.Errorf("failed to fetch local access token via gcloud: %w", err)
+		}
+		accessToken := strings.TrimSpace(string(accBytes))
+		clientOpt = option.WithTokenSource(
+			oauth2.StaticTokenSource(&oauth2.Token{AccessToken: accessToken}),
+		)
+	} else {
+		// Production container: use Application Default Credentials (ADC)
+		log.Println("[Model Armor Plugin] Production environment detected. Using Application Default Credentials...")
+		clientOpt = option.WithScopes("https://www.googleapis.com/auth/cloud-platform")
+	}
+
+	log.Printf("[Model Armor Plugin] Initializing Model Armor client for template: %s at endpoint: %s\n", templateName, endpoint)
+	client, err := modelarmor.NewClient(ctx, option.WithEndpoint(endpoint), clientOpt)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create Model Armor client: %w", err)
+	}
+
+	return plugin.New(plugin.Config{
+		Name: "model-armor-filter",
+		OnUserMessageCallback: func(invCtx agent.InvocationContext, content *genai.Content) (*genai.Content, error) {
+			if content == nil {
+				return content, nil
+			}
+
+			// Gather user text parts
+			var promptBuilder strings.Builder
+			for _, part := range content.Parts {
+				if part.Text != "" {
+					promptBuilder.WriteString(part.Text)
+				}
+			}
+			promptText := promptBuilder.String()
+			if promptText == "" {
+				return content, nil
+			}
+
+			log.Printf("[Model Armor Plugin] Sanitizing user prompt: %q\n", promptText)
+			req := &modelarmorpb.SanitizeUserPromptRequest{
+				Name: templateName,
+				UserPromptData: &modelarmorpb.DataItem{
+					DataItem: &modelarmorpb.DataItem_Text{
+						Text: promptText,
+					},
+				},
+			}
+
+			resp, err := client.SanitizeUserPrompt(invCtx, req)
+			if err != nil {
+				return nil, fmt.Errorf("model armor sanitize call failed: %w", err)
+			}
+
+			result := resp.GetSanitizationResult()
+			if result == nil {
+				return nil, fmt.Errorf("empty sanitization result from model armor")
+			}
+
+			if result.GetFilterMatchState() == modelarmorpb.FilterMatchState_MATCH_FOUND {
+				log.Printf("[Model Armor Plugin] Blocked prompt: matched safety/security filters\n")
+				return nil, fmt.Errorf("security policy violation: prompt matched safety/security filters")
+			}
+
+			// If prompt text was modified/sanitized by Model Armor, update the parts
+			metadata := result.GetSanitizationMetadata()
+			if metadata != nil {
+				processedChunk := metadata.GetStreamChunkProcessed()
+				if processedChunk != nil && processedChunk.GetText() != "" {
+					sanitizedText := processedChunk.GetText()
+					if sanitizedText != promptText {
+						log.Printf("[Model Armor Plugin] Sanitized prompt from %q to %q\n", promptText, sanitizedText)
+						content.Parts = []*genai.Part{
+							&genai.Part{
+								Text: sanitizedText,
+							},
+						}
+					}
+				}
+			}
+
+			return content, nil
+		},
+		CloseFunc: func() error {
+			log.Println("[Model Armor Plugin] Closing Model Armor client")
+			return client.Close()
+		},
+	})
 }

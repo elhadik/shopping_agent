@@ -104,6 +104,7 @@ func filterPromptWithModelArmor(ctx context.Context, projectID, location, templa
 	if err != nil {
 		return "", fmt.Errorf("model armor sanitize call failed: %w", err)
 	}
+	log.Printf("[Model Armor Debug] Response: %+v\n", resp)
 
 	result := resp.GetSanitizationResult()
 	if result == nil {
@@ -132,6 +133,22 @@ func filterPromptWithModelArmor(ctx context.Context, projectID, location, templa
 	return sanitized, nil
 }
 
+func fetchGCPToken() (string, error) {
+	cloudRunURL := os.Getenv("CLOUD_RUN_URL")
+	var cmd *exec.Cmd
+	if strings.Contains(cloudRunURL, "aiplatform.googleapis.com") || strings.Contains(cloudRunURL, "reasoningEngines") {
+		cmd = exec.Command("gcloud", "auth", "print-access-token")
+	} else {
+		cmd = exec.Command("gcloud", "auth", "print-identity-token")
+	}
+	tokenBytes, err := cmd.Output()
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimSpace(string(tokenBytes)), nil
+}
+
+
 func handleChat(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -158,59 +175,17 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 
 	log.Printf("Routing storefront query to Cloud Run endpoint for session: %s\n", req.SessionID)
 
-	// 1. Fetch IAM identity token from gcloud (for Cloud Run endpoint authentication)
-	cmd := exec.Command("gcloud", "auth", "print-identity-token")
-	tokenBytes, err := cmd.Output()
+	// 1. Fetch appropriate GCP token for remote endpoint authorization
+	targetToken, err := fetchGCPToken()
 	if err != nil {
-		log.Printf("Failed to print identity token: %v\n", err)
+		log.Printf("Failed to fetch GCP token: %v\n", err)
 		http.Error(w, "Failed to authenticate with GCP", http.StatusInternalServerError)
 		return
 	}
-	identityToken := strings.TrimSpace(string(tokenBytes))
 
-	// Fetch GCP OAuth2 access token from gcloud (for Model Armor API client authentication)
-	var accessToken string
-	if os.Getenv("MODEL_ARMOR_ENABLED") == "true" {
-		accCmd := exec.Command("gcloud", "auth", "print-access-token")
-		accBytes, err := accCmd.Output()
-		if err != nil {
-			log.Printf("Failed to print access token: %v\n", err)
-			http.Error(w, "Failed to fetch access token for Model Armor", http.StatusInternalServerError)
-			return
-		}
-		accessToken = strings.TrimSpace(string(accBytes))
-	}
 
-	// 1.5 Filter input via Model Armor (if enabled)
-	if os.Getenv("MODEL_ARMOR_ENABLED") == "true" {
-		templateName := os.Getenv("MODEL_ARMOR_TEMPLATE")
-		if templateName != "" {
-			parts := strings.Split(templateName, "/")
-			if len(parts) == 6 && parts[0] == "projects" && parts[2] == "locations" && parts[4] == "templates" {
-				projectID := parts[1]
-				location := parts[3]
-				templateID := parts[5]
 
-				log.Printf("[Model Armor] Sanitizing prompt: '%s'\n", req.Message)
-				sanitizedPrompt, err := filterPromptWithModelArmor(r.Context(), projectID, location, templateID, req.Message, accessToken)
-				if err != nil {
-					log.Printf("[Model Armor] Request blocked: %v\n", err)
-					w.Header().Set("Content-Type", "application/json")
-					w.WriteHeader(http.StatusBadRequest)
-					json.NewEncoder(w).Encode(map[string]string{
-						"error": fmt.Sprintf("Security policy violation: %v", err),
-					})
-					return
-				}
-				if sanitizedPrompt != req.Message {
-					log.Printf("[Model Armor] Prompt sanitized from '%s' to '%s'\n", req.Message, sanitizedPrompt)
-					req.Message = sanitizedPrompt
-				}
-			} else {
-				log.Printf("[Model Armor Warning] Invalid template format: '%s'\n", templateName)
-			}
-		}
-	}
+	// Prompt filtering is centralized on the Agent Engine container backend
 
 	// 2. Ensure session exists on Cloud Run (POST /api/apps/commerce_agent/users/{userId}/sessions/{sessionID})
 	sessionURL := fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", cloudRunURL, userID, req.SessionID)
@@ -220,7 +195,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal error", http.StatusInternalServerError)
 		return
 	}
-	sessReq.Header.Set("Authorization", "Bearer "+identityToken)
+	sessReq.Header.Set("Authorization", "Bearer "+targetToken)
 	client := &http.Client{Timeout: 10 * time.Second}
 	sessResp, err := client.Do(sessReq)
 	if err != nil {
@@ -257,7 +232,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	runReq.Header.Set("Content-Type", "application/json")
-	runReq.Header.Set("Authorization", "Bearer "+identityToken)
+	runReq.Header.Set("Authorization", "Bearer "+targetToken)
 
 	// Since model execution can take up to 45s, let's use a 60s timeout client
 	runClient := &http.Client{Timeout: 60 * time.Second}
@@ -360,15 +335,13 @@ func handleSessions(w http.ResponseWriter, r *http.Request) {
 	}
 	cloudRunURL = strings.TrimSuffix(cloudRunURL, "/")
 
-	// Fetch IAM token
-	cmd := exec.Command("gcloud", "auth", "print-identity-token")
-	tokenBytes, err := cmd.Output()
+	// Fetch appropriate GCP token for remote endpoint authorization
+	token, err := fetchGCPToken()
 	if err != nil {
-		log.Printf("Failed to print identity token: %v\n", err)
+		log.Printf("Failed to fetch GCP token: %v\n", err)
 		http.Error(w, "Failed to authenticate with GCP", http.StatusInternalServerError)
 		return
 	}
-	token := strings.TrimSpace(string(tokenBytes))
 
 	// Map relative path to target Cloud Run session APIs
 	path := r.URL.Path
