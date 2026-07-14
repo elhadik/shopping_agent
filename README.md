@@ -163,6 +163,41 @@ When a query is entered on the web page:
    `POST https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/{project}/locations/{location}/reasoningEngines/{id}/api/a2a/apps/commerce_agent/users/{user_id}/sessions/{session_id}/runs`
 5. It parses the returned JSON event stream, isolates the agent text and nested `<a2ui-json>...</a2ui-json>` UI payload, and returns the response block to the frontend browser client for rendering.
 
+### Request Flow Sequence Diagram
+Below is the visual progression of the request pipeline from the user's viewport to Vertex AI components:
+
+![Request Propagation Flow](static/sequence_diagram.png)
+
+---
+
+## 🤝 Agent-to-Agent (A2A) Interface Implementation
+
+The Gemini Enterprise Agent Platform relies on the **Agent-to-Agent (A2A) protocol** specification to enable name-based service discovery, introspection (via Agent Cards), and standard conversation task executions between multiple agent systems.
+
+This agent application compiles A2A endpoints natively:
+
+### 1. Registration in the Code
+In [src/main.go](file:///usr/local/google/home/elhadik/commerce_poc/src/main.go#L605-L613), the agent registration is mapped to the standard ADK Go web launcher:
+```go
+	// 6. Setup and run launcher
+	config := &launcher.Config{
+		AgentLoader: agent.NewSingleLoader(commerceAgent),
+	}
+
+	l := full.NewLauncher()
+	if err := l.Execute(ctx, config, os.Args[1:]); err != nil {
+		log.Fatalf("Run failed: %v\n\n%s", err, l.CommandLineSyntax())
+	}
+```
+*   `agent.NewSingleLoader(commerceAgent)` registers the agent named `"commerce_agent"` in the execution registry.
+*   `full.NewLauncher()` instantiates the default ADK server which registers standard A2A route controllers (e.g. `/metadata`, `/on_message_send`, `/on_get_task`).
+
+### 2. Supported Endpoints (A2A Surface)
+The container handles standard A2A route templates:
+*   **Introspection (Agent Card JSON)**: `GET /apps/{app_name}/metadata`
+*   **Run Task (Message Execution)**: `POST /apps/{app_name}/users/{user_id}/sessions/{session_id}/runs`
+*   **Session Management**: `GET/POST /apps/{app_name}/users/{user_id}/sessions`
+
 ---
 
 ## 🛡️ Model Armor Security Filter Integration
