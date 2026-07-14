@@ -135,8 +135,9 @@ func filterPromptWithModelArmor(ctx context.Context, projectID, location, templa
 
 func fetchGCPToken() (string, error) {
 	cloudRunURL := os.Getenv("CLOUD_RUN_URL")
+	agentRegistryName := os.Getenv("AGENT_REGISTRY_NAME")
 	var cmd *exec.Cmd
-	if strings.Contains(cloudRunURL, "aiplatform.googleapis.com") || strings.Contains(cloudRunURL, "reasoningEngines") {
+	if agentRegistryName != "" || strings.Contains(cloudRunURL, "aiplatform.googleapis.com") || strings.Contains(cloudRunURL, "reasoningEngines") {
 		cmd = exec.Command("gcloud", "auth", "print-access-token")
 	} else {
 		cmd = exec.Command("gcloud", "auth", "print-identity-token")
@@ -146,6 +147,101 @@ func fetchGCPToken() (string, error) {
 		return "", err
 	}
 	return strings.TrimSpace(string(tokenBytes)), nil
+}
+
+func resolveAgentBaseURL() (string, error) {
+	agentRegistryName := os.Getenv("AGENT_REGISTRY_NAME")
+	if agentRegistryName == "" {
+		url := os.Getenv("CLOUD_RUN_URL")
+		if url == "" {
+			return "", fmt.Errorf("neither AGENT_REGISTRY_NAME nor CLOUD_RUN_URL is configured")
+		}
+		return url, nil
+	}
+
+	// 1. Fetch access token for Registry lookup
+	token, err := exec.Command("gcloud", "auth", "print-access-token").Output()
+	if err != nil {
+		return "", fmt.Errorf("failed to fetch access token for registry lookup: %w", err)
+	}
+	accessToken := strings.TrimSpace(string(token))
+
+	// 2. Query Agent Registry API
+	url := fmt.Sprintf("https://agentregistry.googleapis.com/v1/%s", agentRegistryName)
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return "", err
+	}
+	req.Header.Set("Authorization", "Bearer "+accessToken)
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{Timeout: 5 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		return "", fmt.Errorf("registry lookup HTTP call failed: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		return "", fmt.Errorf("registry lookup failed with status %d: %s", resp.StatusCode, string(body))
+	}
+
+	// 3. Parse JSON
+	var registryData struct {
+		Protocols []struct {
+			Type       string `json:"type"`
+			Interfaces []struct {
+				URL string `json:"url"`
+			} `json:"interfaces"`
+		} `json:"protocols"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&registryData); err != nil {
+		return "", fmt.Errorf("failed to decode registry JSON: %w", err)
+	}
+
+	// 4. Find CUSTOM url and strip suffix
+	for _, p := range registryData.Protocols {
+		if p.Type == "CUSTOM" {
+			for _, inter := range p.Interfaces {
+				if inter.URL != "" {
+					baseURL := inter.URL
+					if idx := strings.Index(baseURL, ":query"); idx != -1 {
+						baseURL = baseURL[:idx]
+					}
+					if idx := strings.Index(baseURL, ":streamQuery"); idx != -1 {
+						baseURL = baseURL[:idx]
+					}
+					// Map registry v1 path to reasoning engine endpoint prefix format if necessary
+					if strings.Contains(baseURL, "aiplatform.googleapis.com/v1/projects/") {
+						baseURL = strings.Replace(baseURL, "aiplatform.googleapis.com/v1/projects/", "aiplatform.googleapis.com/reasoningEngines/v1/projects/", 1)
+					}
+					return baseURL, nil
+				}
+			}
+		}
+	}
+
+	// Fallback to A2A_AGENT if CUSTOM not found
+	for _, p := range registryData.Protocols {
+		if p.Type == "A2A_AGENT" {
+			for _, inter := range p.Interfaces {
+				if inter.URL != "" {
+					baseURL := inter.URL
+					if idx := strings.Index(baseURL, "/a2a"); idx != -1 {
+						baseURL = baseURL[:idx]
+					}
+					// Map registry v1 path to reasoning engine endpoint prefix format if necessary
+					if strings.Contains(baseURL, "aiplatform.googleapis.com/v1/projects/") {
+						baseURL = strings.Replace(baseURL, "aiplatform.googleapis.com/v1/projects/", "aiplatform.googleapis.com/reasoningEngines/v1/projects/", 1)
+					}
+					return baseURL, nil
+				}
+			}
+		}
+	}
+
+	return "", fmt.Errorf("no CUSTOM or A2A_AGENT protocols found in registry response")
 }
 
 
@@ -166,12 +262,13 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		userID = "storefront-user"
 	}
 
-	cloudRunURL := os.Getenv("CLOUD_RUN_URL")
-	if cloudRunURL == "" {
-		http.Error(w, "CLOUD_RUN_URL not configured", http.StatusInternalServerError)
+	agentBaseURL, err := resolveAgentBaseURL()
+	if err != nil {
+		log.Printf("Failed to resolve agent base URL: %v\n", err)
+		http.Error(w, "Failed to resolve agent endpoint via Registry", http.StatusInternalServerError)
 		return
 	}
-	cloudRunURL = strings.TrimSuffix(cloudRunURL, "/")
+	agentBaseURL = strings.TrimSuffix(agentBaseURL, "/")
 
 	log.Printf("Routing storefront query to Cloud Run endpoint for session: %s\n", req.SessionID)
 
@@ -188,7 +285,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 	// Prompt filtering is centralized on the Agent Engine container backend
 
 	// 2. Ensure session exists on Cloud Run (POST /api/apps/commerce_agent/users/{userId}/sessions/{sessionID})
-	sessionURL := fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", cloudRunURL, userID, req.SessionID)
+	sessionURL := fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", agentBaseURL, userID, req.SessionID)
 	sessReq, err := http.NewRequest("POST", sessionURL, nil)
 	if err != nil {
 		log.Printf("Failed to create session request: %v\n", err)
@@ -224,7 +321,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	runURL := fmt.Sprintf("%s/api/run", cloudRunURL)
+	runURL := fmt.Sprintf("%s/api/run", agentBaseURL)
 	runReq, err := http.NewRequest("POST", runURL, bytes.NewBuffer(payloadBytes))
 	if err != nil {
 		log.Printf("Failed to create run request: %v\n", err)
@@ -328,12 +425,13 @@ func handleSessions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	cloudRunURL := os.Getenv("CLOUD_RUN_URL")
-	if cloudRunURL == "" {
-		http.Error(w, "CLOUD_RUN_URL not configured", http.StatusInternalServerError)
+	agentBaseURL, err := resolveAgentBaseURL()
+	if err != nil {
+		log.Printf("Failed to resolve agent base URL: %v\n", err)
+		http.Error(w, "Failed to resolve agent endpoint via Registry", http.StatusInternalServerError)
 		return
 	}
-	cloudRunURL = strings.TrimSuffix(cloudRunURL, "/")
+	agentBaseURL = strings.TrimSuffix(agentBaseURL, "/")
 
 	// Fetch appropriate GCP token for remote endpoint authorization
 	token, err := fetchGCPToken()
@@ -347,10 +445,10 @@ func handleSessions(w http.ResponseWriter, r *http.Request) {
 	path := r.URL.Path
 	var targetURL string
 	if path == "/api/sessions" || path == "/api/sessions/" {
-		targetURL = fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions", cloudRunURL, userID)
+		targetURL = fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions", agentBaseURL, userID)
 	} else {
 		sessionID := strings.TrimPrefix(path, "/api/sessions/")
-		targetURL = fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", cloudRunURL, userID, sessionID)
+		targetURL = fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", agentBaseURL, userID, sessionID)
 	}
 
 	req, err := http.NewRequest("GET", targetURL, nil)
