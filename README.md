@@ -226,27 +226,46 @@ During sandbox validation, attempts to register the `default-filter` template in
 
 To enable centralized catalog discovery, governance, and name-based routing under the Gemini Enterprise Agent Platform, you can register this ADK Go agent instance within the Google Cloud **Agent Registry**.
 
-### 1. Register the Service via gcloud CLI
-Run the following command to register your deployed **Vertex AI Agent Engine (Reasoning Engine)** resource in the Agent Registry:
+### 1. Registry CLI Tooling Installation
+The deployment and lifecycle management of the **Vertex AI Agent Engine (Agent Runtime)** uses the Google Agents CLI (`google-agents-cli`). You can install it on your development machine using:
 
 ```bash
+# Recommended installation using uv
+uv tool install google-agents-cli
+
+# Alternative installation using standard pip
+pip install google-agents-cli
+```
+
+### 2. Deploying to Agent Runtime
+Once the CLI is installed, you can build and publish the container to Artifact Registry and launch it on Vertex AI Agent Runtime by running:
+```bash
+agents-cli deploy --deployment-target agent_runtime --update-env-vars MODEL_ARMOR_ENABLED=true,MODEL_ARMOR_TEMPLATE=projects/shade-sandbox/locations/us-central1/templates/default-filter
+```
+
+### 3. Registering the Service in the Agent Registry
+To register your deployed **Agent Engine** instance as a discoverable service:
+```bash
 gcloud agent-registry services create luxury-commerce-agent \
-    --endpoint="https://us-central1-aiplatform.googleapis.com/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID" \
+    --endpoint="https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID" \
     --location="us-central1" \
     --description="ADK Go Luxury Shopping Concierge Agent deployed on Vertex AI Agent Engine with active Model Armor safety controls"
 ```
 
-### 2. Expose the Agent Card (A2A Protocol)
-The Agent Registry utilizes the Agent2Agent (A2A) protocol schema to fetch details dynamically:
-*   **Introspection Endpoint**: `GET https://us-central1-aiplatform.googleapis.com/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID/metadata`
+---
 
-### 3. Retrieve Registered Service Details
-To inspect the registry properties and status:
-```bash
-gcloud agent-registry services describe luxury-commerce-agent \
-    --location="us-central1"
-```
+## 💬 Managed Sessions & Gateway Routing Details
 
+### 1. Stateless Storefront & Agent-Managed Sessions
+By hosting the session storage inside the **Agent Engine**, the web storefront remains completely stateless. The Go ADK's built-in REST server automatically handles session persistence:
+*   **List Sessions**: `GET /apps/commerce_agent/users/{user_id}/sessions`
+*   **Get/Load Session Details**: `GET /apps/commerce_agent/users/{user_id}/sessions/{session_id}`
+*   **Create/Save Session**: `POST /apps/commerce_agent/users/{user_id}/sessions/{session_id}`
 
-
+### 2. Gateway Route Resolution (Prefix Stripping)
+When routing requests through the Vertex AI Reasoning Engines gateway:
+1.  Clients query: `https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/{project}/locations/{location}/reasoningEngines/{id}/api/a2a/apps/commerce_agent/users/{user_id}/sessions`
+2.  The Google Cloud proxy gateway intercepts the query, verifies authorization, and strips its base prefix (`/api/a2a`).
+3.  The request is forwarded to the container's active port as: `/apps/commerce_agent/users/{user_id}/sessions`.
+4.  To match this stripped route pattern, the container runs with path prefix disabled (`-path_prefix ""`), mounting endpoints directly at `/apps/{app_name}/users/{user_id}/sessions`.
 
