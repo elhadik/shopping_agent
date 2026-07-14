@@ -28,4 +28,4 @@ COPY --from=builder /app/commerce_agent .
 COPY --from=builder /app/static ./static
 
 # Run the Go ADK agent in web API mode with empty path prefix
-CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api", "-path_prefix", ""]
+CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api", "-path_prefix="]
