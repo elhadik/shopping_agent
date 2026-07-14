@@ -27,5 +27,5 @@ WORKDIR /app
 COPY --from=builder /app/commerce_agent .
 COPY --from=builder /app/static ./static
 
-# Run the Go ADK agent in web API mode with A2A path prefix
-CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api", "-path_prefix", "/api/a2a"]
+# Run the Go ADK agent in web API mode with A2A path prefix and A2A sublauncher enabled
+CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api", "-path_prefix", "/api/a2a", "a2a"]
