@@ -338,3 +338,21 @@ When routing requests through the Vertex AI Reasoning Engines gateway:
 3.  The request is forwarded to the container's active port as: `/apps/commerce_agent/users/{user_id}/sessions`.
 4.  To match this stripped route pattern, the container runs with path prefix disabled (`-path_prefix ""`), mounting endpoints directly at `/apps/{app_name}/users/{user_id}/sessions`.
 
+---
+
+## 📚 Official Google Cloud References & Citations
+
+For official setup guidelines, runtime specs, and API structures, refer to the following Google Cloud documentation resources:
+
+*   **Vertex AI Agent Engine (Reasoning Engine) Overview**:
+    [https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview)
+*   **Deploying an Agent to Agent Runtime**:
+    [https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/deploy](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/deploy)
+*   **Google Cloud Model Armor Safety Filter Controls**:
+    [https://cloud.google.com/vertex-ai/generative-ai/docs/model-armor/overview](https://cloud.google.com/vertex-ai/generative-ai/docs/model-armor/overview)
+*   **Sensitive Data Protection (SDP) Integration**:
+    [https://cloud.google.com/sensitive-data-protection/docs/overview](https://cloud.google.com/sensitive-data-protection/docs/overview)
+*   **Gemini Enterprise Agent Registry API Reference**:
+    [https://cloud.google.com/vertex-ai/generative-ai/docs/agent-registry/overview](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-registry/overview)
+
+
