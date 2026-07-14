@@ -141,11 +141,20 @@ Once deployment completes, the CLI will output your live Reasoning Engine resour
 
 ## 🔗 E2E Storefront Integration
 
-To configure the storefront web application to route conversational queries to the deployed Reasoning Engine agent instead of the local console subprocess:
+To configure the storefront web application to route conversational queries to the deployed agent, we integrate it using the **Google Cloud Agent Registry**. 
 
-1. Add your Reasoning Engine endpoint URL to the local `.env` configuration file:
+### Why Use Agent Registry Over Direct URLs?
+
+In production architectures, resolving agents via the Agent Registry is highly preferred over hardcoded direct Reasoning Engine URLs:
+1. **Dynamic Versioning & Routing**: If you redeploy or upgrade the backend agent, its Reasoning Engine deployment URL changes. By registering the agent and querying it by a logical resource name, the client storefront dynamically resolves the active endpoint URL, preventing configuration changes or client downtime.
+2. **Metadata & Capability Discovery**: The Agent Registry serves the **Agent Card** (`/.well-known/agent-card.json`) outlining the agent's parameters, tools, and protocols, letting intermediate proxies automatically validate input/output schemas and authorization requirements.
+3. **Multi-Agent Collaboration**: Multiple autonomous agents can dynamically discover and collaborate with each other by resolving sibling agents from the central Registry catalog.
+
+### Configuration
+
+1. Add your Agent Registry resource path to the local `.env` configuration file:
    ```env
-   CLOUD_RUN_URL=https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID
+   AGENT_REGISTRY_NAME=projects/943928157761/locations/us-central1/agents/YOUR_AGENT_REGISTRY_UID
    ```
 2. Start the storefront application:
    ```bash
@@ -156,16 +165,15 @@ To configure the storefront web application to route conversational queries to t
 
 ### Request Flow Overview
 When a query is entered on the web page:
-1. `src/web_app.go` obtains an OAuth access token from the local shell context (Reasoning Engine gateway queries require access tokens):
-   `gcloud auth print-access-token`
+1. **Agent Endpoint Resolution**: `src/web_app.go` contacts the Agent Registry API (`https://agentregistry.googleapis.com/v1/{AGENT_REGISTRY_NAME}`) using an OAuth access token to fetch the registered agent protocols. It parses the CUSTOM interface endpoint, converts the path format, and yields the base target URL.
 2. **Model Armor Check**: If `MODEL_ARMOR_ENABLED=true`, the server calls the Model Armor API using the template defined in `MODEL_ARMOR_TEMPLATE`.
-   - If the content matches a safety filter (e.g. jailbreak, prompt injection, or RAI violation), the request is blocked and aborted with `400 Bad Request`.
-   - If the content is approved or partially sanitized (e.g., PII masked), the sanitized prompt text is forwarded to the backend agent.
-3. It calls the session list/creation endpoints hosted on the Agent Engine:
-   `POST https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/{project}/locations/{location}/reasoningEngines/{id}/api/a2a/apps/commerce_agent/users/{user_id}/sessions/{session_id}`
+   - If the content violates safety settings, the request is blocked and aborted with `400 Bad Request`.
+   - If approved, the sanitized prompt text is forwarded to the backend agent.
+3. It calls the session list/creation endpoints hosted on the dynamically resolved Agent Engine base URL:
+   `POST {resolved_base_url}/api/apps/commerce_agent/users/{user_id}/sessions/{session_id}`
 4. It calls the agent run endpoint to execute the task:
-   `POST https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/{project}/locations/{location}/reasoningEngines/{id}/api/a2a/apps/commerce_agent/users/{user_id}/sessions/{session_id}/runs`
-5. It parses the returned JSON event stream, isolates the agent text and nested `<a2ui-json>...</a2ui-json>` UI payload, and returns the response block to the frontend browser client for rendering.
+   `POST {resolved_base_url}/api/run`
+5. It parses the returned JSON stream, isolates the agent text and nested `<a2ui-json>...</a2ui-json>` UI payload, and returns the response block to the frontend browser client for rendering.
 
 ### Request Flow Sequence Diagram
 Below is the visual progression of the request pipeline from the user's viewport to Vertex AI components:
