@@ -220,6 +220,35 @@ During sandbox validation, attempts to register the `default-filter` template in
   `rpc error: code = InvalidArgument desc = The template ... was not found.`
 - **Template JSON Ready**: The local configuration template [model_armor_template.json](file:///usr/local/google/home/elhadik/commerce_poc/model_armor_template.json) is updated with both RAI filters, prompt injection prevention, and basic SDP PII filtering enabled, ready to be created in your production environment.
 
+### 5. Creating and Customizing the Model Armor Template
+
+To update the security filters or reference a different template:
+
+1.  **Create or Update the Template in Google Cloud**:
+    Create a new regional Model Armor template using the gcloud command with your JSON template file:
+    ```bash
+    gcloud model-armor templates create my-safety-filter \
+        --location="us-central1" \
+        --config-file="model_armor_template.json"
+    ```
+    To modify an existing template:
+    ```bash
+    gcloud model-armor templates update my-safety-filter \
+        --location="us-central1" \
+        --config-file="model_armor_template.json"
+    ```
+
+2.  **Point the Application to the New Template**:
+    *   **Storefront / Local Development**: Update the template path in your local `.env` file:
+        ```env
+        MODEL_ARMOR_TEMPLATE=projects/shade-sandbox/locations/us-central1/templates/my-safety-filter
+        ```
+        Then restart the storefront web server.
+    *   **Agent Runtime / Deployed Agent**: Update the template name in the deployment environment variables:
+        ```bash
+        agents-cli deploy --deployment-target agent_runtime --update-env-vars MODEL_ARMOR_TEMPLATE=projects/shade-sandbox/locations/us-central1/templates/my-safety-filter
+        ```
+
 ---
 
 ## 🗂️ Agent Registry Services Registration
