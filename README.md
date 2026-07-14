@@ -69,6 +69,10 @@ Navigate to **[http://localhost:8081](http://localhost:8081)** to interact with 
 
 The Agent Development Kit (ADK) Go server serves standard REST APIs (e.g. `/list-apps` to inspect agents, `/apps/{app_name}/users/{user_id}/sessions/{session_id}` to manage conversational threads, and `/apps/{app_name}/users/{user_id}/sessions/{session_id}/runs` to execute tasks). We deploy this native Go service to **Vertex AI Agent Runtime (Reasoning Engine)**.
 
+> [!NOTE]
+> **Official Google Cloud Reference**: For details on the architecture, setup and execution lifecycle of deployed agent microservices, see the [Vertex AI Agent Engine (Reasoning Engine) Deployment Guide](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/deploy).
+
+
 ### 1. Prerequisites
 - Install the Google Agents CLI tool:
   ```bash
