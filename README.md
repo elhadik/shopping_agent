@@ -65,9 +65,9 @@ Navigate to **[http://localhost:8081](http://localhost:8081)** to interact with 
 
 ---
 
-## 🚀 Deploying Go Agent to Agent Engine (Google Cloud Run)
+## 🚀 Deploying Go Agent to Agent Runtime (Reasoning Engine)
 
-The Agent Development Kit (ADK) Go server serves standard REST APIs (e.g. `/api/run` to invoke agent loops and `/api/apps/{app_name}/users/{user_id}/sessions/{session_id}` to manage conversational threads). We deploy this native Go service to Google Cloud Run.
+The Agent Development Kit (ADK) Go server serves standard REST APIs (e.g. `/list-apps` to inspect agents, `/apps/{app_name}/users/{user_id}/sessions/{session_id}` to manage conversational threads, and `/apps/{app_name}/users/{user_id}/sessions/{session_id}/runs` to execute tasks). We deploy this native Go service to **Vertex AI Agent Runtime (Reasoning Engine)**.
 
 ### 1. Prerequisites
 - Install the Google Agents CLI tool:
@@ -100,43 +100,48 @@ WORKDIR /app
 COPY --from=builder /app/commerce_agent .
 COPY --from=builder /app/static ./static
 
-EXPOSE 8080
-# Run the Go ADK agent in web API mode on port 8080 with 60-second timeouts
-CMD ["./commerce_agent", "web", "-port", "8080", "-write-timeout", "60s", "-read-timeout", "60s", "api"]
+# Run the Go ADK agent in web API mode with empty path prefix
+CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api", "-path_prefix", ""]
 ```
 
 ### 3. Manifest Definition (`agents-cli-manifest.yaml`)
 Configure the deployment target inside `agents-cli-manifest.yaml`:
 ```yaml
 name: commerce-poc
-deployment_target: cloud_run
+acli_version: 1.1.0
+agent_directory: src
+region: us-central1
 base_template: adk
+language: go
+create_params:
+  deployment_target: agent_runtime
+  session_type: none
+  cicd_runner: skip
+  is_a2a: true
 ```
 
 ### 4. Running the Deployment
-Run the deployment command using the `agents-cli` tool.
-> [!IMPORTANT]
-> Because Go ADK REST APIs manage conversational threads in-memory, you **MUST** configure `--max-instances 1` to restrict scaling to exactly one instance. This ensures subsequent user messages are routed to the same container instance keeping session state active.
+Run the deployment command using the `agents-cli` tool:
 
 ```bash
 ./venv/bin/agents-cli deploy \
-  --project your-project-id \
-  --no-confirm-project \
-  --max-instances 1
+  --deployment-target agent_runtime \
+  --update-env-vars MODEL_ARMOR_ENABLED=true,MODEL_ARMOR_TEMPLATE=projects/shade-sandbox/locations/us-central1/templates/default-filter \
+  --no-confirm-project
 ```
 
-Once deployment completes, the CLI will output your live service endpoint:
-`Service URL: https://commerce-poc-xxxxxx.us-central1.run.app`
+Once deployment completes, the CLI will output your live Reasoning Engine resource name:
+`projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID`
 
 ---
 
 ## 🔗 E2E Storefront Integration
 
-To configure the storefront web application to route conversational queries to the deployed Cloud Run agent instead of the local console subprocess:
+To configure the storefront web application to route conversational queries to the deployed Reasoning Engine agent instead of the local console subprocess:
 
-1. Add your Cloud Run service URL to the local `.env` configuration file:
+1. Add your Reasoning Engine endpoint URL to the local `.env` configuration file:
    ```env
-   CLOUD_RUN_URL=https://commerce-poc-xxxxxx.us-central1.run.app
+   CLOUD_RUN_URL=https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/shade-sandbox/locations/us-central1/reasoningEngines/YOUR_REASONING_ENGINE_ID
    ```
 2. Start the storefront application:
    ```bash
@@ -147,15 +152,15 @@ To configure the storefront web application to route conversational queries to t
 
 ### Request Flow Overview
 When a query is entered on the web page:
-1. `src/web_app.go` obtains an IAM Identity token from the local shell context:
-   `gcloud auth print-identity-token`
+1. `src/web_app.go` obtains an OAuth access token from the local shell context (Reasoning Engine gateway queries require access tokens):
+   `gcloud auth print-access-token`
 2. **Model Armor Check**: If `MODEL_ARMOR_ENABLED=true`, the server calls the Model Armor API using the template defined in `MODEL_ARMOR_TEMPLATE`.
    - If the content matches a safety filter (e.g. jailbreak, prompt injection, or RAI violation), the request is blocked and aborted with `400 Bad Request`.
    - If the content is approved or partially sanitized (e.g., PII masked), the sanitized prompt text is forwarded to the backend agent.
-3. It calls the Cloud Run session creation endpoint:
-   `POST /api/apps/commerce_agent/users/storefront-user/sessions/{sessionId}`
-4. It posts the message envelope containing the prompt to the execution API:
-   `POST /api/run`
+3. It calls the session list/creation endpoints hosted on the Agent Engine:
+   `POST https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/{project}/locations/{location}/reasoningEngines/{id}/api/a2a/apps/commerce_agent/users/{user_id}/sessions/{session_id}`
+4. It calls the agent run endpoint to execute the task:
+   `POST https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/{project}/locations/{location}/reasoningEngines/{id}/api/a2a/apps/commerce_agent/users/{user_id}/sessions/{session_id}/runs`
 5. It parses the returned JSON event stream, isolates the agent text and nested `<a2ui-json>...</a2ui-json>` UI payload, and returns the response block to the frontend browser client for rendering.
 
 ---
