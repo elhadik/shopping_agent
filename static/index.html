@@ -1583,6 +1583,27 @@
         </div>
     </footer>
 
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal-overlay">
+        <div class="login-modal">
+            <button class="close-modal-btn" id="close-login-btn">✕</button>
+            <h3 class="login-title">Sign In</h3>
+            <div class="login-error-msg" id="login-error">Invalid username or password.</div>
+            
+            <div class="login-form-group">
+                <label class="login-label" for="login-username">Username</label>
+                <input class="login-input" type="text" id="login-username" placeholder="Enter username">
+            </div>
+            
+            <div class="login-form-group">
+                <label class="login-label" for="login-password">Password</label>
+                <input class="login-input" type="password" id="login-password" placeholder="Enter password">
+            </div>
+            
+            <button class="login-submit-btn" id="login-submit-btn">Login</button>
+        </div>
+    </div>
+
     <script>
         let cartItemsList = [];
         let selectedFile = null;
@@ -2201,25 +2222,5 @@
             }
         }
     </script>
-    <!-- Login Modal -->
-    <div class="modal-overlay" id="login-modal-overlay">
-        <div class="login-modal">
-            <button class="close-modal-btn" id="close-login-btn">✕</button>
-            <h3 class="login-title">Sign In</h3>
-            <div class="login-error-msg" id="login-error">Invalid username or password.</div>
-            
-            <div class="login-form-group">
-                <label class="login-label" for="login-username">Username</label>
-                <input class="login-input" type="text" id="login-username" placeholder="Enter username">
-            </div>
-            
-            <div class="login-form-group">
-                <label class="login-label" for="login-password">Password</label>
-                <input class="login-input" type="password" id="login-password" placeholder="Enter password">
-            </div>
-            
-            <button class="login-submit-btn" id="login-submit-btn">Login</button>
-        </div>
-    </div>
 </body>
 </html>
