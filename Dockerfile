@@ -28,5 +28,5 @@ COPY --from=builder /app/commerce_agent .
 COPY --from=builder /app/static ./static
 
 EXPOSE 8080
-# Run the Go ADK agent in web API mode
-CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api"]
+# Run the Go ADK agent in web API mode with path prefix mapping
+CMD ["./commerce_agent", "web", "-write-timeout", "60s", "-read-timeout", "60s", "api", "-path_prefix", "/api/a2a"]
