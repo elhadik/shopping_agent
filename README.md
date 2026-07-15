@@ -2,7 +2,25 @@
 
 A premium, conversational luxury commerce assistant powered by Gemini and built natively using the **Google Cloud Application Development Kit (ADK) for Go**.
 
-The application features a responsive, high-end split-screen glassmorphism dashboard. Users can ask the agent questions, search for items, view custom A2UI-rendered product lists via a horizontal scroller, explore detailed product profiles (including ratings, customer reviews, inventory status, and colors), add products to a shopping cart, and manage their cart through a toggleable dropdown widget.
+---
+
+## ℹ️ About
+
+This project is a comprehensive reference demo for a **Commerce custom shopping agent** built using the **Gemini Enterprise Platform**. The goal is for this agent to operate across multiple channels.
+
+The architecture integrates a suite of Google Cloud and Gemini Enterprise components:
+*   **Go Application Development Kit (ADK Go)** & **Agent Engine** — Natively hosting the conversational model reasoning loop on Vertex AI Agent Runtime.
+*   **Agent-to-Agent (A2A) Protocol** & **Agent Registry** — Name-based service discovery and cross-agent communication.
+*   **Agent-to-User Interface (A2UI)** — Rendering horizontal scrolling interactive product lists and catalog views directly in user viewports.
+*   **ADK Session Management** — Keeping the frontend stateless by storing user sessions directly in the Agent Runtime engine.
+*   **Agent Gateway** — Secure API management and request prefix translation.
+*   **Model Armor** & **Sensitive Data Protection (SDP)** — Safety inspection, prompt sanitization, and PII masking.
+*   **Cloud Run** — Packaging the Go ADK container for scalable runtime hosting.
+
+### Development Tools Used:
+*   **Antigravity** — High-performance AI coding assistant and agent pair programmer.
+*   **Agents CLI** — Environment scaffolding, prompt optimization, evaluation loop management, and deployment.
+*   **Google Stitch** & **MCP Registry** — AI-driven UI component prototyping, layout generation, and Editor MCP server synchronization.
 
 ---
 
