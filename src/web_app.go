@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"sync"
 	"time"
 
 	modelarmor "cloud.google.com/go/modelarmor/apiv1"
@@ -19,6 +20,67 @@ import (
 	"golang.org/x/oauth2"
 	"google.golang.org/api/option"
 )
+
+var (
+	cacheMu            sync.RWMutex
+	cachedAgentBaseURL string
+	cachedGCPToken     string
+	tokenExpiryTime    time.Time
+
+	sessionMu       sync.RWMutex
+	createdSessions = make(map[string]bool)
+)
+
+func resolveCachedAgentBaseURL() (string, error) {
+	cacheMu.RLock()
+	if cachedAgentBaseURL != "" {
+		url := cachedAgentBaseURL
+		cacheMu.RUnlock()
+		return url, nil
+	}
+	cacheMu.RUnlock()
+
+	cacheMu.Lock()
+	defer cacheMu.Unlock()
+	if cachedAgentBaseURL != "" {
+		return cachedAgentBaseURL, nil
+	}
+
+	log.Println("[Registry Cache] Resolving agent endpoint via Registry API...")
+	url, err := resolveAgentBaseURL()
+	if err != nil {
+		return "", err
+	}
+
+	cachedAgentBaseURL = url
+	return cachedAgentBaseURL, nil
+}
+
+func fetchCachedGCPToken() (string, error) {
+	cacheMu.RLock()
+	if cachedGCPToken != "" && time.Now().Before(tokenExpiryTime) {
+		token := cachedGCPToken
+		cacheMu.RUnlock()
+		return token, nil
+	}
+	cacheMu.RUnlock()
+
+	cacheMu.Lock()
+	defer cacheMu.Unlock()
+	if cachedGCPToken != "" && time.Now().Before(tokenExpiryTime) {
+		return cachedGCPToken, nil
+	}
+
+	log.Println("[Auth Cache] Fetching a new GCP auth token via gcloud...")
+	token, err := fetchGCPToken()
+	if err != nil {
+		return "", err
+	}
+
+	cachedGCPToken = token
+	tokenExpiryTime = time.Now().Add(50 * time.Minute)
+	return cachedGCPToken, nil
+}
 
 type ChatRequest struct {
 	Message   string `json:"message"`
@@ -74,8 +136,14 @@ type ADKEvent struct {
 	} `json:"content"`
 }
 
-func filterPromptWithModelArmor(ctx context.Context, projectID, location, templateID, promptText, token string) (string, error) {
-	// Construct regional endpoint (or use global base)
+func filterPromptWithModelArmor(ctx context.Context, templateName, promptText, token string) (string, error) {
+	// Extract project and location from template path to determine endpoint
+	parts := strings.Split(templateName, "/")
+	if len(parts) != 6 || parts[0] != "projects" || parts[2] != "locations" || parts[4] != "templates" {
+		return "", fmt.Errorf("invalid MODEL_ARMOR_TEMPLATE format: %s", templateName)
+	}
+	location := parts[3]
+
 	var endpoint string
 	if location == "global" {
 		endpoint = "modelarmor.googleapis.com:443"
@@ -92,7 +160,7 @@ func filterPromptWithModelArmor(ctx context.Context, projectID, location, templa
 	defer client.Close()
 
 	req := &modelarmorpb.SanitizeUserPromptRequest{
-		Name: fmt.Sprintf("projects/%s/locations/%s/templates/%s", projectID, location, templateID),
+		Name: templateName,
 		UserPromptData: &modelarmorpb.DataItem{
 			DataItem: &modelarmorpb.DataItem_Text{
 				Text: promptText,
@@ -245,6 +313,47 @@ func resolveAgentBaseURL() (string, error) {
 }
 
 
+func parseStreamingPayload(currentFullText string) (string, string) {
+	// Case 1: Tagged block
+	a2uiStart := strings.Index(currentFullText, "<a2ui-json>")
+	if a2uiStart != -1 {
+		a2uiEnd := strings.Index(currentFullText, "</a2ui-json>")
+		if a2uiEnd != -1 && a2uiEnd > a2uiStart {
+			text := strings.TrimSpace(currentFullText[:a2uiStart]) + "\n" + strings.TrimSpace(currentFullText[a2uiEnd+len("</a2ui-json>"):])
+			a2uiBlock := currentFullText[a2uiStart : a2uiEnd+len("</a2ui-json>")]
+			return text, a2uiBlock
+		}
+		// If tag started but not ended, omit the block from text
+		return strings.TrimSpace(currentFullText[:a2uiStart]), ""
+	}
+
+	// Case 2: Untagged JSON array block
+	arrayStart := strings.Index(currentFullText, "[")
+	if arrayStart != -1 {
+		// Verify if the substring from arrayStart contains A2UI keywords
+		candidate := currentFullText[arrayStart:]
+		if strings.Contains(candidate, "beginRendering") || strings.Contains(candidate, "webFrameSrcdoc") || strings.Contains(candidate, "surfaceUpdate") {
+			// Find the last closing bracket in candidate
+			arrayEnd := strings.LastIndex(currentFullText, "]")
+			if arrayEnd != -1 && arrayEnd > arrayStart {
+				jsonCandidate := currentFullText[arrayStart : arrayEnd+1]
+				// Verify if it is valid JSON
+				var test []interface{}
+				if err := json.Unmarshal([]byte(jsonCandidate), &test); err == nil {
+					// Valid JSON array! Extract it
+					text := strings.TrimSpace(currentFullText[:arrayStart]) + "\n" + strings.TrimSpace(currentFullText[arrayEnd+1:])
+					a2uiBlock := "<a2ui-json>\n" + jsonCandidate + "\n</a2ui-json>"
+					return text, a2uiBlock
+				}
+			}
+			// If candidate array has started but is not fully complete/valid yet, omit it from the stream text
+			return strings.TrimSpace(currentFullText[:arrayStart]), ""
+		}
+	}
+
+	return currentFullText, ""
+}
+
 func handleChat(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -262,7 +371,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		userID = "storefront-user"
 	}
 
-	agentBaseURL, err := resolveAgentBaseURL()
+	agentBaseURL, err := resolveCachedAgentBaseURL()
 	if err != nil {
 		log.Printf("Failed to resolve agent base URL: %v\n", err)
 		http.Error(w, "Failed to resolve agent endpoint via Registry", http.StatusInternalServerError)
@@ -273,43 +382,89 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 	log.Printf("Routing storefront query to Cloud Run endpoint for session: %s\n", req.SessionID)
 
 	// 1. Fetch appropriate GCP token for remote endpoint authorization
-	targetToken, err := fetchGCPToken()
+	targetToken, err := fetchCachedGCPToken()
 	if err != nil {
 		log.Printf("Failed to fetch GCP token: %v\n", err)
 		http.Error(w, "Failed to authenticate with GCP", http.StatusInternalServerError)
 		return
 	}
 
+	// 2. Ensure session exists on Cloud Run and check Model Armor in parallel
+	maEnabled := os.Getenv("MODEL_ARMOR_ENABLED") == "true"
+	maTemplate := os.Getenv("MODEL_ARMOR_TEMPLATE")
 
+	var sanitizedPrompt = req.Message
 
-	// Prompt filtering is centralized on the Agent Engine container backend
-
-	// 2. Ensure session exists on Cloud Run (POST /api/apps/commerce_agent/users/{userId}/sessions/{sessionID})
-	sessionURL := fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", agentBaseURL, userID, req.SessionID)
-	sessReq, err := http.NewRequest("POST", sessionURL, nil)
-	if err != nil {
-		log.Printf("Failed to create session request: %v\n", err)
-		http.Error(w, "Internal error", http.StatusInternalServerError)
-		return
+	type result struct {
+		err error
 	}
-	sessReq.Header.Set("Authorization", "Bearer "+targetToken)
-	client := &http.Client{Timeout: 10 * time.Second}
-	sessResp, err := client.Do(sessReq)
-	if err != nil {
-		log.Printf("Session creation request failed: %v\n", err)
-		http.Error(w, "Failed to initialize remote session", http.StatusInternalServerError)
-		return
-	}
-	sessResp.Body.Close()
+	ch := make(chan result, 2)
 
-	// 3. Invoke /api/run
+	// Goroutine A: Session cache/verification
+	go func() {
+		sessionKey := fmt.Sprintf("%s:%s", userID, req.SessionID)
+		sessionMu.RLock()
+		sessionExists := createdSessions[sessionKey]
+		sessionMu.RUnlock()
+
+		if !sessionExists {
+			log.Printf("[Session Cache] Creating remote session: %s\n", sessionKey)
+			sessionURL := fmt.Sprintf("%s/api/apps/commerce_agent/users/%s/sessions/%s", agentBaseURL, userID, req.SessionID)
+			sessReq, err := http.NewRequest("POST", sessionURL, nil)
+			if err != nil {
+				ch <- result{err: fmt.Errorf("failed to create session request: %w", err)}
+				return
+			}
+			sessReq.Header.Set("Authorization", "Bearer "+targetToken)
+			client := &http.Client{Timeout: 10 * time.Second}
+			sessResp, err := client.Do(sessReq)
+			if err != nil {
+				ch <- result{err: fmt.Errorf("session creation request failed: %w", err)}
+				return
+			}
+			sessResp.Body.Close()
+
+			sessionMu.Lock()
+			createdSessions[sessionKey] = true
+			sessionMu.Unlock()
+		} else {
+			log.Printf("[Session Cache] Reusing existing remote session: %s\n", sessionKey)
+		}
+		ch <- result{err: nil}
+	}()
+
+	// Goroutine B: Model Armor prompt sanitization
+	go func() {
+		if maEnabled && maTemplate != "" {
+			log.Printf("[Model Armor Gateway] Sanitizing prompt: %q\n", req.Message)
+			filtered, err := filterPromptWithModelArmor(r.Context(), maTemplate, req.Message, targetToken)
+			if err != nil {
+				ch <- result{err: err}
+				return
+			}
+			sanitizedPrompt = filtered
+		}
+		ch <- result{err: nil}
+	}()
+
+	// Wait for both tasks to complete
+	for i := 0; i < 2; i++ {
+		res := <-ch
+		if res.err != nil {
+			log.Printf("Parallel task execution failed: %v\n", res.err)
+			http.Error(w, res.err.Error(), http.StatusInternalServerError)
+			return
+		}
+	}
+
+	// 3. Invoke /api/run_sse (the streaming endpoint)
 	runPayload := map[string]interface{}{
 		"appName":   "commerce_agent",
 		"userId":    userID,
 		"sessionId": req.SessionID,
 		"newMessage": map[string]interface{}{
 			"parts": []map[string]string{
-				{"text": req.Message},
+				{"text": sanitizedPrompt},
 			},
 			"role": "user",
 		},
@@ -321,7 +476,7 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	runURL := fmt.Sprintf("%s/api/run", agentBaseURL)
+	runURL := fmt.Sprintf("%s/api/run_sse", agentBaseURL)
 	runReq, err := http.NewRequest("POST", runURL, bytes.NewBuffer(payloadBytes))
 	if err != nil {
 		log.Printf("Failed to create run request: %v\n", err)
@@ -330,9 +485,10 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 	}
 	runReq.Header.Set("Content-Type", "application/json")
 	runReq.Header.Set("Authorization", "Bearer "+targetToken)
+	runReq.Header.Set("Accept", "text/event-stream")
 
-	// Since model execution can take up to 45s, let's use a 60s timeout client
-	runClient := &http.Client{Timeout: 60 * time.Second}
+	// Since model execution can take up to 45s, let's use a 5-minute timeout client for stream reading
+	runClient := &http.Client{Timeout: 5 * time.Minute}
 	runResp, err := runClient.Do(runReq)
 	if err != nil {
 		log.Printf("API run execution request failed: %v\n", err)
@@ -348,69 +504,88 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var events []ADKEvent
-	if err := json.NewDecoder(runResp.Body).Decode(&events); err != nil {
-		log.Printf("Failed to decode events payload: %v\n", err)
-		http.Error(w, "Failed to decode agent response", http.StatusInternalServerError)
+	// Set response headers for SSE streaming to client
+	w.Header().Set("Content-Type", "text/event-stream")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Connection", "keep-alive")
+	w.Header().Set("Transfer-Encoding", "chunked")
+
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		http.Error(w, "Streaming unsupported", http.StatusInternalServerError)
 		return
 	}
 
-	var responseOutput string
-	for _, ev := range events {
+	// Read stream from agent and forward parsed content to client
+	reader := bufio.NewReader(runResp.Body)
+	var fullTextBuilder strings.Builder
+
+	for {
+		line, err := reader.ReadString('\n')
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			log.Printf("Error reading stream chunk: %v\n", err)
+			break
+		}
+
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "data:") {
+			continue
+		}
+
+		dataJSON := strings.TrimPrefix(line, "data:")
+		dataJSON = strings.TrimSpace(dataJSON)
+
+		// Parse the ADKEvent
+		var ev ADKEvent
+		if err := json.Unmarshal([]byte(dataJSON), &ev); err != nil {
+			// Some events are progress or telemetry events, skip if unmarshallable
+			continue
+		}
+
 		if ev.Author != "user" && ev.Author != "" && ev.Content != nil {
+			var chunkText string
 			for _, part := range ev.Content.Parts {
-				responseOutput += part.Text
+				chunkText += part.Text
+			}
+
+			if chunkText != "" {
+				fullTextBuilder.WriteString(chunkText)
+				currentFullText := fullTextBuilder.String()
+
+				// Parse current accumulated text
+				streamText, streamA2UI := parseStreamingPayload(currentFullText)
+
+				// Strip author prefixes if present
+				agentIdx := strings.Index(streamText, "Agent ->")
+				if agentIdx != -1 {
+					streamText = streamText[agentIdx+len("Agent ->"):]
+				}
+				userIdx := strings.LastIndex(streamText, "User ->")
+				if userIdx != -1 {
+					streamText = streamText[:userIdx]
+				}
+				streamText = strings.TrimSpace(streamText)
+
+				// Construct client payload
+				clientPayload := map[string]string{
+					"text": streamText,
+				}
+				if streamA2UI != "" {
+					clientPayload["a2ui"] = streamA2UI
+				}
+
+				payloadBytes, _ := json.Marshal(clientPayload)
+				fmt.Fprintf(w, "data: %s\n\n", string(payloadBytes))
+				flusher.Flush()
 			}
 		}
 	}
 
-	// 4. Parse text response and A2UI block (using existing separation logic)
-	var agentText string
-	var a2uiBlock string
-
-	cleaned := responseOutput
-	agentIndex := strings.Index(cleaned, "Agent ->")
-	if agentIndex != -1 {
-		cleaned = cleaned[agentIndex+len("Agent ->"):]
-	}
-	userIndex := strings.LastIndex(cleaned, "User ->")
-	if userIndex != -1 {
-		cleaned = cleaned[:userIndex]
-	}
-
-	cleaned = strings.TrimSpace(cleaned)
-
-	a2uiStart := strings.Index(cleaned, "<a2ui-json>")
-	a2uiEnd := strings.Index(cleaned, "</a2ui-json>")
-
-	if a2uiStart != -1 && a2uiEnd != -1 && a2uiEnd > a2uiStart {
-		agentText = strings.TrimSpace(cleaned[:a2uiStart]) + "\n" + strings.TrimSpace(cleaned[a2uiEnd+len("</a2ui-json>"):])
-		a2uiBlock = cleaned[a2uiStart : a2uiEnd+len("</a2ui-json>")]
-	} else {
-		arrayStart := strings.Index(cleaned, "[")
-		arrayEnd := strings.LastIndex(cleaned, "]")
-		if arrayStart != -1 && arrayEnd != -1 && arrayEnd > arrayStart {
-			jsonCandidate := cleaned[arrayStart : arrayEnd+1]
-			if strings.Contains(jsonCandidate, "beginRendering") || strings.Contains(jsonCandidate, "webFrameSrcdoc") {
-				agentText = strings.TrimSpace(cleaned[:arrayStart]) + "\n" + strings.TrimSpace(cleaned[arrayEnd+1:])
-				a2uiBlock = "<a2ui-json>\n" + jsonCandidate + "\n</a2ui-json>"
-			} else {
-				agentText = cleaned
-			}
-		} else {
-			agentText = cleaned
-		}
-	}
-
-	resp := ChatResponse{
-		Text: strings.TrimSpace(agentText),
-		A2UI: a2uiBlock,
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	if err := json.NewEncoder(w).Encode(resp); err != nil {
-		log.Printf("Failed to encode response: %v\n", err)
-	}
+	fmt.Fprintf(w, "data: [DONE]\n\n")
+	flusher.Flush()
 }
 
 func handleSessions(w http.ResponseWriter, r *http.Request) {
@@ -425,7 +600,7 @@ func handleSessions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	agentBaseURL, err := resolveAgentBaseURL()
+	agentBaseURL, err := resolveCachedAgentBaseURL()
 	if err != nil {
 		log.Printf("Failed to resolve agent base URL: %v\n", err)
 		http.Error(w, "Failed to resolve agent endpoint via Registry", http.StatusInternalServerError)
@@ -434,7 +609,7 @@ func handleSessions(w http.ResponseWriter, r *http.Request) {
 	agentBaseURL = strings.TrimSuffix(agentBaseURL, "/")
 
 	// Fetch appropriate GCP token for remote endpoint authorization
-	token, err := fetchGCPToken()
+	token, err := fetchCachedGCPToken()
 	if err != nil {
 		log.Printf("Failed to fetch GCP token: %v\n", err)
 		http.Error(w, "Failed to authenticate with GCP", http.StatusInternalServerError)

@@ -1,9 +1,18 @@
 # Binaries
 /commerce_agent
 /web_server
+/web_storefront
 
 # Logs
 *.log
 
 # Private env
 .env
+
+# Environments & Python Cache
+/venv
+/.venv
+**/__pycache__/
+*.pyc
+**/*.pyc
+/deployment

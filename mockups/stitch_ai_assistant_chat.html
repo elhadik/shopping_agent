@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgentCommerce - AI Assistant</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c3c5d9",
+                    "surface-container": "#eaedff",
+                    "on-secondary-fixed": "#001f25",
+                    "on-tertiary-container": "#ffddd5",
+                    "tertiary": "#952200",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#00e0ff",
+                    "on-secondary-fixed-variant": "#004e5a",
+                    "on-tertiary-fixed-variant": "#891e00",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#bf3003",
+                    "on-tertiary-fixed": "#3c0800",
+                    "secondary-fixed-dim": "#00daf8",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#a5eeff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-container": "#dfe3ff",
+                    "surface-tint": "#004ced",
+                    "primary-fixed": "#dde1ff",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "outline": "#737688",
+                    "inverse-surface": "#283044",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001452",
+                    "on-surface-variant": "#434656",
+                    "surface-container-low": "#f2f3ff",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-container": "#0052ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#b7c4ff",
+                    "secondary": "#006877",
+                    "primary": "#003ec7",
+                    "on-background": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#faf8ff",
+                    "surface-dim": "#d2d9f4",
+                    "tertiary-fixed-dim": "#ffb4a1",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-fixed": "#ffdbd2",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "on-surface": "#131b2e",
+                    "on-secondary-container": "#005f6d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "4px",
+                    "base": "8px",
+                    "stack-md": "12px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "mono-label": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-xl": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "mono-label": ["13px", {"lineHeight": "1", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .agent-glow {
+            box-shadow: 0 0 15px 0 rgba(0, 76, 237, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: subtle-float 3s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-5 py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a stylish young individual against a neutral, high-key minimalist background. The lighting is soft and flattering, emphasizing a clean and modern aesthetic. The individual has a friendly expression, representing a premium user profile in a luxury retail environment. Soft blue and white tones dominate the frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE5uitcm0H5wa_ZnGneoZrvxfQHFenjafufixNDl7aiWhael2yUnNhkM1AfZxjBp4QGMccjsHDObfPA3o656UFG0uDFxYBGJgBoqxu4HvJxfYgPNR5il4l4JNOGDK414LC2dgcX-7E1kjPwVjT_Q7tMa5RswAcFniC8LbtbBOuRGH_Atgp_scfNlGVOo8mOPdXsF_jY3_PGTyUVuuRrGED9766w3N45PRga654YpujngMUIQukVNt6OL-ThpU8jS09Ebt_3zjXNFAr"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-semibold text-on-surface">AgentCommerce</span>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col pt-24 pb-32 max-w-4xl mx-auto w-full px-5">
+<!-- Conversation Space -->
+<div class="flex-grow space-y-8 overflow-y-auto">
+<!-- Agent Bubble -->
+<div class="flex items-start gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="glass p-5 rounded-xl rounded-tl-none border-l-4 border-secondary agent-glow">
+<p class="text-on-surface-variant font-body-md">Hello! I'm your commerce agent. I can help you find products, compare specs, or track your recent orders. What are you looking for today?</p>
+</div>
+</div>
+<!-- User Bubble -->
+<div class="flex items-start justify-end gap-4 ml-auto max-w-[85%]">
+<div class="bg-inverse-surface text-inverse-on-surface p-5 rounded-xl rounded-tr-none shadow-sm">
+<p class="font-body-md">Find me some noise-cancelling headphones for travel.</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+<!-- Agent Thinking / Results State -->
+<div class="flex items-start gap-4 max-w-[95%]">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="glass p-5 rounded-xl rounded-tl-none border-l-4 border-secondary agent-glow flex-grow">
+<p class="text-on-surface-variant font-body-md mb-6">Scanning high-end travel gear... I've curated three top-tier options known for superior ANC and comfort during long flights.</p>
+<!-- Asymmetric Bento Grid for Results -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Main Choice -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary transition-all">
+<div class="flex flex-col md:flex-row h-full">
+<div class="w-full md:w-1/2 aspect-square">
+<img class="w-full h-full object-cover" data-alt="A cinematic close-up of premium silver noise-cancelling headphones resting on a marble surface. Soft sunlight streams through a window, creating elegant highlights and shadows. The aesthetic is clean, luxurious, and ultra-minimalist, emphasizing technical precision and high-end industrial design. The background is blurred and neutral." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMxNi_8fxYhJMQ4V3Khbu_IAlakKbGmIoOQghA1CRh3E-gAiC-3n72W10FW6DNKVcjFc4l0ZS8mmqtzQ-pDe3Ue_HNwT3LxQqOToicisdZ_3um9TxYKT4vlMur1gbaVhraJCzZeW1fhuRhMGcKUjVI9V0PAZzyJgShdAWSKNYVDwFmUFBoqhRkoUPOCwd2DlOB2m7iQyAyWaLcJL_3G6q1NP-k-xamnhOC3FWr6jm2EIn5Ut7TxV-Ke-MrenGioZ-y5GDNtZZc_fB1"/>
+</div>
+<div class="p-6 flex flex-col justify-between">
+<div>
+<span class="text-label-md font-label-md text-primary uppercase tracking-wider">Top Recommendation</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile mt-2 mb-1">QuietComfort Ultra</h3>
+<p class="text-body-sm text-on-surface-variant">World-class noise cancellation with spatial audio for an immersive travel experience.</p>
+</div>
+<div class="mt-4 flex items-center justify-between">
+<span class="font-headline-lg-mobile text-primary">$429.00</span>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md hover:opacity-90 transition-all active:scale-95">Add to Cart</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Choice 1 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-all group">
+<div class="aspect-square relative">
+<img class="w-full h-full object-cover" data-alt="Minimalist black over-ear headphones displayed against a stark white studio backdrop. The lighting is crisp and clear, highlighting the matte finish and sleek curves of the product. The composition is centered and symmetrical, reflecting a high-tech and sophisticated minimalist brand identity. Perfect focus on the texture of the ear cushions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1QVdl9B_18Uph8OXo78NH5xs2_zZi8NTjInBHyqFR-1U9TbAJmMTFioaim031i2R7GrYQVU2GE4uo3YPL5TUH1vwLj6acq4oYEKYcr0Kf5lIosSZzdSJK0aN_na_26CJs2ZZznv3XtL2EfjAL_ZG9SfMmLE0MEWnUb6da2MZMg3QYjCvoeN9bQlVfF8qO7m7w-ZZ3DyEysaL8jXLtBvBovJsHw4_aujFzdhq0sqPec938lyomy5tSXaixPOXqFSgNKSdb7YJfkEX5"/>
+<div class="absolute top-3 right-3 glass px-3 py-1 rounded-full text-label-md text-on-surface">4.8 â</div>
+</div>
+<div class="p-4">
+<h4 class="font-label-md font-semibold text-on-surface">Sony WH-1000XM5</h4>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary font-bold">$398.00</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">favorite</span>
+</div>
+</div>
+</div>
+<!-- Secondary Choice 2 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-all group">
+<div class="aspect-square relative">
+<img class="w-full h-full object-cover" data-alt="Sophisticated rose gold and white headphones placed next to a sleek laptop on a clean wooden desk. The environment is a bright, modern home office with a minimalist aesthetic. The lighting is warm and natural, creating a sense of professional reliability and technological elegance. The brand palette consists of whites, soft greys, and metallic accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoMHBTU2bFCrlFBmqzUs_Tqcpk9GTFxIwyBKbY-yvqoUjCShSmaSgUAJjXbIFBIjCm6gsVHEdNZMLWkSWJ9lXvDCPqWJL3WMD9IhvU-v6neL6UfHxGT1Hl_ZSMhzkgiW3xr2l5HvetKMpdeufhDxFwnkq_7KViU71SUdNIKMQI7H4x5axeeU5yNl9s8brZ9oHYg3ha1ctRMLMi0apCOWjMpfpI0tB10NT6fPa3ueCDCYXNuPm_0pMadz1jSI9gHGMVo6E_GzLbMkEQ"/>
+<div class="absolute top-3 right-3 glass px-3 py-1 rounded-full text-label-md text-on-surface">Best Battery</div>
+</div>
+<div class="p-4">
+<h4 class="font-label-md font-semibold text-on-surface">Momentum 4 Wireless</h4>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary font-bold">$349.95</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">favorite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Chat Input -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-2xl px-5 z-40">
+<div class="glass rounded-full p-2 border border-outline-variant shadow-lg flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input autofocus="" class="flex-grow bg-transparent border-none focus:ring-0 text-on-surface font-body-md py-2 px-1" placeholder="Ask for details or compare these..." type="text"/>
+<button class="w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</button>
+</div>
+<div class="flex justify-center gap-2 mt-4">
+<span class="px-4 py-1.5 glass border border-outline-variant rounded-full text-label-md text-on-surface-variant cursor-pointer hover:border-primary transition-colors">Compare battery life</span>
+<span class="px-4 py-1.5 glass border border-outline-variant rounded-full text-label-md text-on-surface-variant cursor-pointer hover:border-primary transition-colors">Best for airplanes?</span>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl flex justify-around items-center px-4 pb-6 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md mt-1">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-5 py-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-md text-label-md mt-1">Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for input field focus
+        const inputField = document.querySelector('input');
+        const inputContainer = inputField.parentElement;
+
+        inputField.addEventListener('focus', () => {
+            inputContainer.classList.add('ring-2', 'ring-primary/20', 'border-primary');
+        });
+
+        inputField.addEventListener('blur', () => {
+            inputContainer.classList.remove('ring-2', 'ring-primary/20', 'border-primary');
+        });
+
+        // Simple scroll to bottom on load
+        window.addEventListener('load', () => {
+            const main = document.querySelector('main div');
+            main.scrollTop = main.scrollHeight;
+        });
+    </script>
+</body></html>

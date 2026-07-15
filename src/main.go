@@ -304,7 +304,7 @@ const htmlTemplate = `<!DOCTYPE html>
         }
 
         .product-name {
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
             margin: 0 0 6px 0;
             color: var(--text-primary);
@@ -330,7 +330,7 @@ const htmlTemplate = `<!DOCTYPE html>
         }
 
         .product-price {
-            font-size: 15px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--price-color);
         }
@@ -342,7 +342,7 @@ const htmlTemplate = `<!DOCTYPE html>
             padding: 5px 10px;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 11px;
+            font-size: 13px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -361,7 +361,7 @@ const htmlTemplate = `<!DOCTYPE html>
             padding: 8px 16px;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 12px;
+            font-size: 14px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
             opacity: 0;
             transition: all 0.3s ease;

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+        .product-card-hover:hover {
+            border-bottom: 2px solid #003ec7;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c3c5d9",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed": "#001f25",
+                        "on-tertiary-container": "#ffddd5",
+                        "tertiary": "#952200",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#00e0ff",
+                        "on-secondary-fixed-variant": "#004e5a",
+                        "on-tertiary-fixed-variant": "#891e00",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#bf3003",
+                        "on-tertiary-fixed": "#3c0800",
+                        "secondary-fixed-dim": "#00daf8",
+                        "background": "#faf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#a5eeff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#dfe3ff",
+                        "surface-tint": "#004ced",
+                        "primary-fixed": "#dde1ff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "outline": "#737688",
+                        "inverse-surface": "#283044",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001452",
+                        "on-surface-variant": "#434656",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "primary-container": "#0052ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b7c4ff",
+                        "secondary": "#006877",
+                        "primary": "#003ec7",
+                        "on-background": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#faf8ff",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary-fixed-dim": "#ffb4a1",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-fixed": "#ffdbd2",
+                        "error": "#ba1a1a",
+                        "surface": "#faf8ff",
+                        "on-surface": "#131b2e",
+                        "on-secondary-container": "#005f6d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "4px",
+                        "base": "8px",
+                        "stack-md": "12px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-xl": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "mono-label": ["13px", {"lineHeight": "1", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-5 py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern user, high-end lighting, minimalist background, soft focus, representing a premium digital profile identity for Agent Commerce." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO_L2mW8H0LxUYKSNjmiebssuJw6wGwzpsrVIPjQ1Od7E-2O7GnkDf0pm_Oc2dhh3vkdmZ2qw2UEZaqlpPs4tP6VOVfOpei1A1ODJNTIOPPyGdoKpcO-YCv3SC0omkIgkCYxDc3Vk31fefRZ0y1ejQW-0Vs3q4kh-irNuQJTiOUV9DbHbcPS2CkTApPQVic8eeAmaSSluxmn7MVVTuNuL-REootTtuo-J1-inSQhJg79iGXyfASjSUpChLAVSy3oAKj8rqiOJ3tiTj"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-semibold text-on-surface">AgentCommerce</span>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-5 max-w-container-max mx-auto">
+<!-- Search Section -->
+<section class="mb-10">
+<div class="relative w-full max-w-2xl mx-auto">
+<div class="absolute inset-y-0 left-5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full h-14 pl-14 pr-6 bg-surface-container-low border border-outline-variant rounded-full font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-inner text-on-surface" placeholder="Find the best high-performance running shoes..." type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-primary">mic</span>
+</div>
+</div>
+</section>
+<!-- Trending Now (Horizontal Scroll) -->
+<section class="mb-12 overflow-hidden">
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Trending Now</h2>
+<a class="text-primary font-label-md text-label-md hover:underline" href="#">View all</a>
+</div>
+<div class="flex gap-6 overflow-x-auto custom-scrollbar pb-4 snap-x">
+<!-- Trend Card 1 -->
+<div class="flex-none w-72 snap-start">
+<div class="glass-card rounded-xl overflow-hidden mb-3 aspect-[4/5]">
+<img class="w-full h-full object-cover" data-alt="High-end minimalist wireless headphones in metallic silver, floating in a clean studio setting with soft cyan ambient light, representing the premium technological focus of Agent Commerce." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXeuBLoDlVik0nLgaAoRT-E9AqKWPai52Pa4xkA_5DW5uIludajsijtF0bzHe6LfGrK3zszl5KzhTHncSBoy8mZiob-xH42Ga5P6zLMBMLq5Xdw1HFlM0kLld-c6UMP__9YMKaBmueHC-LxvpxSskzchQyHxaAVNcW-GFxYoUBL_qnCFkbC6x2gRldGMAuWSbHl1g1vR_1ppm1xZO_u_pf9czAXt_lBdi1LQ4F4H-bhb8cEhL48PBTHdoMmTmfCl3xHCKVLm5A69KB"/>
+</div>
+<div class="px-1">
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1 uppercase tracking-wider">Audio Tech</p>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-base mb-1">Sonic Horizon X1</h3>
+<p class="text-primary font-semibold">$349.00</p>
+</div>
+</div>
+<!-- Trend Card 2 -->
+<div class="flex-none w-72 snap-start">
+<div class="glass-card rounded-xl overflow-hidden mb-3 aspect-[4/5]">
+<img class="w-full h-full object-cover" data-alt="A sleek minimalist smart watch with an e-ink display and a charcoal leather strap, presented on a white marble surface with sharp modern shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyqDcPa_UP8drPaqNRa4SJUBIO8Vd_nP4IQiY-8E4XiMVWdGABBFfustEWtsi8mXh8X6_XBDAnZGU7q5mtpxaVjk1_Q6z5ycOSFKgxRBbAxawZv5unIW2O92XQkwiZ2Ei8OnFyykW8fJT3Xg7oQFWsbGxDQ3xcoSpHMi9GyXRAoNJi2pXz379VEneKWr5-R-Ua6jBxDH23AENVHlNudpQZ5XKHUzf0vS7-VjlZL1rh4Jvz6dg1Mej863Qb009dIX4QOJ-uGvlo6Qw"/>
+</div>
+<div class="px-1">
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1 uppercase tracking-wider">Wearables</p>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-base mb-1">E-Ink Chronos</h3>
+<p class="text-primary font-semibold">$210.00</p>
+</div>
+</div>
+<!-- Trend Card 3 -->
+<div class="flex-none w-72 snap-start">
+<div class="glass-card rounded-xl overflow-hidden mb-3 aspect-[4/5]">
+<img class="w-full h-full object-cover" data-alt="An ultra-slim, minimalist laptop sleeve made of recycled basalt-grey fabric, positioned against a stark white background with architectural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc5TAfD7qQPkhoFG1GTdzMnW4KNOQQKKMWKrARrYOHK_4OmxQYZipzl3RLKRylJLDcmYLwILJuBkbK-GQlCtx_8cBXWjFbLC1sHpQCg777P3O5DVAN2KGl2UuSzHgHwP1lVY4RqcDguoV_1ptcRy850leQVw5USaSv08yRI7hQ10fH9E0WetHH9L2HliKtT8h98tOIWRC9DpSjI0HzJPh0iSWObBo2bq-uQZINPLWQ3aq9t7aEhEJfy5Jn5TEAgNOUYbZqjJP5FBhG"/>
+</div>
+<div class="px-1">
+<p class="font-mono-label text-mono-label text-on-surface-variant mb-1 uppercase tracking-wider">Accessories</p>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-base mb-1">Basalt Carry Case</h3>
+<p class="text-primary font-semibold">$85.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products (2-Column Grid) -->
+<section class="mb-12">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-8">Curated for You</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Product 1 -->
+<div class="group cursor-pointer">
+<div class="bg-surface-container-low rounded-xl overflow-hidden mb-4 aspect-square relative product-card-hover transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic minimalist espresso machine in matte black and chrome, high-contrast lighting, clean white environment, sharp focus on industrial design details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ieQPv2bazFbsPPk3_doUhQtVNiuEK9OgbSdzCAQADwKUdafnjjV6Zl6HMca9P7as_9tivkywzrOsSJ7X4IlCIwLaMfSQRdelQ78xUWT0sw6_1xZiVXJi8aHWApfwh37JS74OKcrcYKFpNMFfGYR19Oa-_YnKi8Nfl4_xy_wbvutd9F-vMjuXLJGoBSHJBDRYUrQq4Ty4B9I_3XQgj66Lbfjr3T0S8Wp5nnTZRohfDIXuYo6AjRnrRxgNxqQR3YFpfA1JeBYvUlD8"/>
+<button class="absolute bottom-4 right-4 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+<h3 class="font-body-md text-on-surface font-medium">Flux Brewer M1</h3>
+<p class="text-on-surface-variant text-sm mb-2">Home Intelligence</p>
+<p class="text-primary font-bold">$1,299.00</p>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer">
+<div class="bg-surface-container-low rounded-xl overflow-hidden mb-4 aspect-square relative product-card-hover transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of high-performance minimalist running sneakers in pure white, suspended in air against a light grey background with soft blue glow reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPaUthTmRZ173iWJtHdldBlACwdDb8ibeIWnQg6tp6dxQAYPjvJeFF_D5FKjs1vo5Hz81R4VjK-KWu-Dtf-WLrqePobZYXcqZ1MH4OjR74yPC2MHmUPNzrePbbMtSW0BL1pFoLV39gH8cvQtr45-mexxKJSCKqAqj3smKgApVwVBYyiJEgnN80UbUkfynNCavmh4d9n6gjxUxZgV2ziRnYA4YMDPpjsyyNC8hFGXiqQjiTvfLJh4Mw79MDtq8zykMEd6NK_LYhpuX3"/>
+<button class="absolute bottom-4 right-4 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+<h3 class="font-body-md text-on-surface font-medium">Aero Sprint Elite</h3>
+<p class="text-on-surface-variant text-sm mb-2">Performance Lifestyle</p>
+<p class="text-primary font-bold">$195.00</p>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer">
+<div class="bg-surface-container-low rounded-xl overflow-hidden mb-4 aspect-square relative product-card-hover transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist geometric table lamp with a brushed aluminum finish, glowing with warm ambient light in a dim, ultra-modern living room setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcRGsrsOl0oNCHJUQOTIkyiGtSsc7wGQrmwLXycVBVFtB7I3w0XGLpK2dRTloccuO7ZcqWNxsAczspxZBo87cMF3S-Fm06_tNftn6poPAM5B6JIeJ1dmXi_J7sR7G-d8MM7ueVIfnm0FfayzYQ56xnhFI1j11HRtbTwJ0YVtdJs_JC8MhnTTuAaSk7Bkh5aSCK4b1XedHDHNDoecLInth-xNQ9zyaMNHa5rHFK6jOGZGOaAkKIIJ87FvypMScWmZgOzuUxZSqbDx44"/>
+<button class="absolute bottom-4 right-4 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+<h3 class="font-body-md text-on-surface font-medium">Orbital Beam Lamp</h3>
+<p class="text-on-surface-variant text-sm mb-2">Interior Design</p>
+<p class="text-primary font-bold">$420.00</p>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer">
+<div class="bg-surface-container-low rounded-xl overflow-hidden mb-4 aspect-square relative product-card-hover transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, titanium-bodied digital camera with a pancake lens, presented in a minimalist lifestyle arrangement on a glass table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwkmhoEdcpM-U8XEUXm7T8mQKLfSw85MVizzFXVuK-u-b6oOpXuQxfUT_BJexFdEj1ivYJIfb0YJBdLdmdScczaP8XpYYLSkHf0T1dZu44fKJiTyaA2CjsuviiBIo-Sc-4CSiN8B7gwCGXi9Ky8WbgchPb2JGXXi59aqN8L4qVrRH4jDwWi1WQBhG3AxT-V71VT_e9C4N8FRGqrNqGaEm5MmDKtVgG3ILOpi1fEQsnXJi1SzilgYWjBcm_iXUkFbl5lX2kSxXCzZWm"/>
+<button class="absolute bottom-4 right-4 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+<h3 class="font-body-md text-on-surface font-medium">Optic G1 Compact</h3>
+<p class="text-on-surface-variant text-sm mb-2">Photography</p>
+<p class="text-primary font-bold">$890.00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-24 right-6 z-50 bg-primary text-on-primary h-16 px-6 rounded-full flex items-center gap-3 shadow-[0_8px_30px_rgb(0,62,199,0.3)] active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest">Ask Assistant</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl flex justify-around items-center px-4 pb-6 pt-2">
+<!-- Shop (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-5 py-2 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-md text-label-md mt-1">Shop</span>
+</a>
+<!-- Assistant -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md mt-1">Assistant</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md mt-1">Orders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-2 hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for horizontal scroll and general layout
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.querySelector('input');
+            const prompts = [
+                "Find the best high-performance running shoes...",
+                "What's the most reliable wireless earbuds?",
+                "Recommend a minimalist laptop for designers...",
+                "Smart home gadgets for modern apartments..."
+            ];
+            let currentPrompt = 0;
+
+            setInterval(() => {
+                currentPrompt = (currentPrompt + 1) % prompts.length;
+                searchInput.placeholder = prompts[currentPrompt];
+            }, 4000);
+        });
+    </script>
+</body></html>

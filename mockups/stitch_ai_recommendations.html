@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgentCommerce - Chat Results</title>
+<!-- Google Fonts: Geist & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c3c5d9",
+                    "surface-container": "#eaedff",
+                    "on-secondary-fixed": "#001f25",
+                    "on-tertiary-container": "#ffddd5",
+                    "tertiary": "#952200",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#00e0ff",
+                    "on-secondary-fixed-variant": "#004e5a",
+                    "on-tertiary-fixed-variant": "#891e00",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#bf3003",
+                    "on-tertiary-fixed": "#3c0800",
+                    "secondary-fixed-dim": "#00daf8",
+                    "background": "#faf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#a5eeff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-container": "#dfe3ff",
+                    "surface-tint": "#004ced",
+                    "primary-fixed": "#dde1ff",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "outline": "#737688",
+                    "inverse-surface": "#283044",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001452",
+                    "on-surface-variant": "#434656",
+                    "surface-container-low": "#f2f3ff",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-container": "#0052ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#b7c4ff",
+                    "secondary": "#006877",
+                    "primary": "#003ec7",
+                    "on-background": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#faf8ff",
+                    "surface-dim": "#d2d9f4",
+                    "tertiary-fixed-dim": "#ffb4a1",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-fixed": "#ffdbd2",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "on-surface": "#131b2e",
+                    "on-secondary-container": "#005f6d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "4px",
+                    "base": "8px",
+                    "stack-md": "12px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "mono-label": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-xl": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "mono-label": ["13px", {"lineHeight": "1", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #faf8ff;
+            color: #131b2e;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .agent-border {
+            border-left: 3px solid #00daf8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-5 py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high ring-1 ring-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a stylish user with soft, natural lighting in a high-end minimalist setting. The background is a clean, bright neutral tone matching the modern aesthetic. The lighting is diffused and sophisticated, emphasizing clear skin and a confident, friendly expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv9R4gsHE7rZYPkGKDey4d_Bu7M4oHIm6237IyexP2sERqbtXpKiN3xVzLZaCZo5NHvWLpyXVG8c7k8cliSQX2kIbd1RjuJJlgbGJwcvt-QWVJAjOUnzHngT5-tr60fXtTG71NDjJr5pyNfR2r2AXDGR5Lff6T11yhKtNtefZeOG_B1GSGG9e-ibaXnsBYXVrG3v4O9egAWawoPpGTnpOKvOaEircgGndWEIvt2jKgC18DY0U8fmpoLwNiDgJvPR9nuZSiN4jvFES3"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-semibold text-on-surface">AgentCommerce</h1>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-[28px]" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-5 max-w-container-max mx-auto min-h-screen">
+<!-- Chat Interaction Container -->
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- User Message (Right Aligned) -->
+<div class="flex justify-end animate-in fade-in slide-in-from-right-4 duration-500">
+<div class="max-w-[85%] bg-[#0F172A] text-white px-6 py-4 rounded-3xl rounded-tr-sm shadow-sm">
+<p class="font-body-md">Find me the best travel-friendly headphones with long battery life and noise cancellation.</p>
+</div>
+</div>
+<!-- Agent Response (Left Aligned) -->
+<div class="flex justify-start animate-in fade-in slide-in-from-left-4 duration-700 delay-200">
+<div class="max-w-full w-full glass-effect agent-border px-6 py-5 rounded-3xl rounded-tl-sm ring-1 ring-slate-200 shadow-sm">
+<div class="flex items-center gap-2 mb-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-md text-label-md uppercase tracking-widest font-semibold">Agent Analysis Complete</span>
+</div>
+<p class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface-variant mb-8">
+                        I've found these top-rated headphones for your travels:
+                    </p>
+<!-- Horizontal Product Carousel -->
+<div class="relative group">
+<div class="flex gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-4 -mx-2 px-2" id="product-carousel">
+<!-- Product Card 1 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-white rounded-2xl overflow-hidden ring-1 ring-slate-100 hover:ring-primary/20 transition-all duration-300 group/card">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105" data-alt="High-end silver noise-cancelling headphones resting on a minimalist marble table next to a sleek leather passport holder. The scene is bathed in soft morning sunlight with a luxury travel aesthetic. The lighting is clean, bright, and emphasizes the premium textures of the product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOe9DvpA5o6TUu20hC5qQ8RBfD_3hN8ovYiWZOeGai8f6KtFV2XgzBNIlHu-AWpS-C7gbazbO6ljd-Fc9r10nR5PL8RVut6Bdg1q5mSxaip7r0y4QE6cPQmWnVygoU9U-spCaUfXD0IM5_BvUE-4CLc8tmstxxgiTU3NhI5FbGYqs_1cHBFPXE3NIkn87IPvi3ESZdJTEcZaXRReuOyZl91vBcCQV_NMkepUhQ_oE2euNVDz0n0RaviyXRdtvYiP4-6GZqXlV7SCsW"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm">
+<span class="text-[10px] font-bold uppercase tracking-tighter text-secondary">Editor's Choice</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div>
+<h3 class="font-headline-lg-mobile text-[18px] text-on-surface line-clamp-1">QuietComfort Ultra</h3>
+<p class="text-body-sm text-on-surface-variant">Exceptional Noise Canceling</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-headline-lg-mobile text-[20px] text-primary">$429.00</span>
+<button class="bg-primary text-white font-label-md px-5 py-2.5 rounded-full hover:opacity-90 transition-all active:scale-95">
+                                            View Details
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-white rounded-2xl overflow-hidden ring-1 ring-slate-100 hover:ring-primary/20 transition-all duration-300 group/card">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105" data-alt="Sleek matte black wireless headphones hanging on a minimalist aluminum stand. The lighting is dramatic but clean, with a subtle cyan glow reflecting off the surface to suggest high-tech engineering. The background is a sophisticated dark-grey gradient, maintaining a premium minimal look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHGnySDQbw9epJ7wRo3qIWpxnONWHNrNhZBHTmkqOPs4NdzkmgTb52f8oTEbVVQXz6xDFSCkrNqRnwfVAaM1kgTI0mNUq-7JHC_2EVvkiYQxNHq_WYCmVreKZmkUPHld1hw_efCnu9hRpr2cTvtKbwG1FTiUEhdo40nD0Y3rqUMWMVmcdwQZ4DrAiurmTxsZBxLwWircvNynQS-XfOiLAsuoQ7OktoaZazLrqwV33is6xdlh1H4VVfXx_nRymS2lPTrpaImcaylVBJ"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm">
+<span class="text-[10px] font-bold uppercase tracking-tighter text-secondary">Best Battery</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div>
+<h3 class="font-headline-lg-mobile text-[18px] text-on-surface line-clamp-1">SonicMaster Elite X</h3>
+<p class="text-body-sm text-on-surface-variant">60-Hour Playback Time</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-headline-lg-mobile text-[20px] text-primary">$349.00</span>
+<button class="bg-primary text-white font-label-md px-5 py-2.5 rounded-full hover:opacity-90 transition-all active:scale-95">
+                                            View Details
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start bg-white rounded-2xl overflow-hidden ring-1 ring-slate-100 hover:ring-primary/20 transition-all duration-300 group/card">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105" data-alt="White and gold premium headphones folded in a designer travel case on an airplane window ledge. The sky outside is a soft sunset orange and blue, creating a dreamy travel atmosphere. The focus is sharp on the elegant materials of the headphones, with a soft blur on the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZU_k9f6JxfnOPFlvnGBFOlQ2cyYLqkvceEEKB1XjZuGzrunEErnctB1mfkKbncgVSKVixgYCD4midWwMVl9wHo-NNsMD8IuPJUENb-j8ERq_ACzt3MXDpjKPERN3pwciumQco8ZrdhpanfYXRc0uwGt8roOie15t-nvFk1BlRvofRHq-NOca5O8y9pLJhxkCfyQS4hHS6C5eIR0DlieJdMCtTLF4oLuVise8q0Q-3tYS8yf7fundZl5T0Zy0w7IfbMIvRt0-_tbGv"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm">
+<span class="text-[10px] font-bold uppercase tracking-tighter text-secondary">Compact Design</span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div>
+<h3 class="font-headline-lg-mobile text-[18px] text-on-surface line-clamp-1">Aura Air Voyager</h3>
+<p class="text-body-sm text-on-surface-variant">Foldable Premium Travel</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-headline-lg-mobile text-[20px] text-primary">$299.00</span>
+<button class="bg-primary text-white font-label-md px-5 py-2.5 rounded-full hover:opacity-90 transition-all active:scale-95">
+                                            View Details
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Arrows (Desktop Only) -->
+<button class="hidden md:flex absolute left-[-20px] top-1/2 -translate-y-1/2 w-10 h-10 bg-white glass-effect rounded-full items-center justify-center shadow-lg text-on-surface hover:text-primary transition-colors opacity-0 group-hover:opacity-100 ring-1 ring-slate-100" onclick="scrollCarousel(-1)">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="hidden md:flex absolute right-[-20px] top-1/2 -translate-y-1/2 w-10 h-10 bg-white glass-effect rounded-full items-center justify-center shadow-lg text-on-surface hover:text-primary transition-colors opacity-0 group-hover:opacity-100 ring-1 ring-slate-100" onclick="scrollCarousel(1)">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+<p class="text-body-sm text-on-surface-variant italic">Refine search: "Under $300" or "Over-ear only"</p>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="thumb_up">thumb_up</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="thumb_down">thumb_down</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area Placeholder Visual -->
+<div class="pt-8">
+<div class="relative max-w-2xl mx-auto">
+<div class="absolute inset-y-0 left-5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/30 rounded-full py-5 pl-14 pr-16 focus:ring-primary focus:ring-2 transition-all shadow-sm" placeholder="Ask about specific features..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 bg-primary text-white p-3 rounded-full hover:shadow-lg transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/70 backdrop-blur-xl flex justify-around items-center px-4 pb-6 pt-2">
+<!-- Shop -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 p-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md">Shop</span>
+</a>
+<!-- Assistant (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-2 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-md text-label-md">Assistant</span>
+</a>
+<!-- Orders -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 p-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 p-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function scrollCarousel(direction) {
+            const container = document.getElementById('product-carousel');
+            const scrollAmount = 350;
+            container.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Placeholder for typing simulation
+        const input = document.querySelector('input');
+        const prompts = [
+            "Find the best noise-cancelling headphones...",
+            "What's the battery life on the Aura Air?",
+            "Compare Sony and Bose travel models...",
+            "Find lightweight headphones for running..."
+        ];
+        let promptIndex = 0;
+
+        function cyclePlaceholder() {
+            input.placeholder = prompts[promptIndex];
+            promptIndex = (promptIndex + 1) % prompts.length;
+        }
+
+        setInterval(cyclePlaceholder, 4000);
+    </script>
+</body></html>

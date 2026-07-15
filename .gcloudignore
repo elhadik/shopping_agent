@@ -1,0 +1,25 @@
+.gcloudignore
+.git
+.gitignore
+
+# Binaries
+commerce_agent
+web_server
+web_storefront
+
+# Logs
+*.log
+
+# Private env
+.env
+
+# Environments & Python Cache
+venv/
+.venv/
+__pycache__/
+deployment/
+pyproject.toml
+uv.lock
+tests/
+agents-cli-manifest.yaml
+deployment_metadata.json

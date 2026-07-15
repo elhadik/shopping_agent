@@ -7,11 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Commerce.com Premium Design Tokens from Stitch */
+            /* Commerce.com Premium Design Tokens - Sleek Bright/Light Theme */
             --brand-purple: #003ec7; /* Premium Deep Blue */
             --brand-purple-hover: #004ced; /* Vibrant Indigo */
             --brand-lime: #00daf8; /* Soft Aqua/Cyan */
-            --brand-glow: rgba(0, 76, 247, 0.1);
+            --brand-glow: rgba(0, 62, 199, 0.1);
             --bg-light: rgba(255, 255, 255, 0.85); /* Glassmorphic card background */
             --bg-gray: #faf8ff; /* Soft pearl-white main background */
             --bg-dark: #f2f3ff; /* Secondary sidebar background */
@@ -23,9 +23,9 @@
             --red-error: #ba1a1a;
             --orange-star: #fbbf24;
             --chat-bubble-user: linear-gradient(135deg, #003ec7, #00daf8);
-            --chat-bubble-agent: rgba(0, 76, 237, 0.04);
-            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.02);
-            --card-shadow-hover: 0 0 20px rgba(0, 76, 247, 0.08);
+            --chat-bubble-agent: rgba(0, 62, 199, 0.04);
+            --card-shadow: 0 8px 32px 0 rgba(0, 62, 199, 0.03);
+            --card-shadow-hover: 0 0 20px rgba(0, 62, 199, 0.08);
         }
 
         * {
@@ -36,13 +36,14 @@
 
         body {
             font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-gray);
+            background: linear-gradient(135deg, #f5f7ff 0%, #faf8ff 50%, #edf2ff 100%);
             color: var(--text-dark);
             height: 100vh;
             min-width: 1200px; /* Enforce desktop viewport scaling only */
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            font-size: 16px;
         }
 
         /* Custom Scrollbar styling */
@@ -54,11 +55,11 @@
             background: rgba(255, 255, 255, 0.02);
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(124, 58, 237, 0.3);
+            background: rgba(79, 70, 229, 0.35);
             border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(124, 58, 237, 0.6);
+            background: rgba(79, 70, 229, 0.65);
         }
 
         /* HEADER */
@@ -75,7 +76,7 @@
         .top-nav {
             background-color: var(--bg-dark);
             color: var(--text-muted);
-            font-size: 11px;
+            font-size: 13px;
             padding: 8px 32px;
             display: flex;
             justify-content: space-between;
@@ -151,7 +152,7 @@
             color: var(--text-dark);
             text-decoration: none;
             font-weight: 500;
-            font-size: 14px;
+            font-size: 16px;
             transition: color 0.2s;
         }
 
@@ -190,9 +191,9 @@
         .cart-dropdown-header {
             padding: 14px 16px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 16px;
             border-bottom: 1px solid var(--border-light);
-            color: var(--bg-dark);
+            color: var(--text-light);
         }
 
         .cart-dropdown-items {
@@ -207,7 +208,7 @@
             justify-content: space-between;
             padding: 10px 16px;
             border-bottom: 1px solid rgba(243, 244, 246, 0.6);
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .cart-item-row:last-child {
@@ -222,7 +223,7 @@
 
         .cart-item-name {
             font-weight: 600;
-            color: var(--bg-dark);
+            color: var(--text-light);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -238,7 +239,7 @@
             background: none;
             border: none;
             color: var(--red-error);
-            font-size: 11px;
+            font-size: 13px;
             cursor: pointer;
             font-weight: 600;
         }
@@ -247,7 +248,7 @@
             padding: 24px 16px;
             text-align: center;
             color: var(--text-muted);
-            font-size: 13px;
+            font-size: 15px;
         }
 
         .cart-dropdown-footer {
@@ -263,7 +264,7 @@
             border: none;
             padding: 10px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: background 0.2s;
@@ -308,7 +309,7 @@
             padding: 10px 20px;
             border-radius: 9999px;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 15px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -320,10 +321,10 @@
         /* Accent Promo Bar */
         .promo-banner {
             background-color: var(--brand-lime);
-            color: var(--bg-dark);
+            color: var(--text-dark);
             text-align: center;
             padding: 6px 16px;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.02em;
         }
@@ -357,7 +358,8 @@
         .catalog-panel {
             padding: 16px 24px;
             border-bottom: 1px solid var(--border-light);
-            background-color: var(--bg-gray);
+            background-color: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
             flex-shrink: 0;
         }
 
@@ -367,7 +369,7 @@
         }
 
         .section-title {
-            font-size: 18px;
+            font-size: 22px;
             font-weight: 700;
             margin-bottom: 4px;
             color: var(--text-light);
@@ -375,12 +377,12 @@
 
         .section-desc {
             color: var(--text-muted);
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 16px;
             max-width: 1100px;
             margin: 0 auto;
@@ -389,6 +391,7 @@
         .product-card {
             background-color: var(--bg-light);
             border: 1px solid var(--border-light);
+            backdrop-filter: blur(8px);
             border-radius: 12px;
             overflow: hidden;
             display: flex;
@@ -430,7 +433,7 @@
         }
 
         .product-name {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 600;
             margin-bottom: 4px;
             color: var(--text-light);
@@ -456,7 +459,7 @@
         }
 
         .product-price {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 700;
             color: var(--green-price);
         }
@@ -467,7 +470,7 @@
             border: none;
             padding: 4px 10px;
             border-radius: 6px;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -482,8 +485,10 @@
             display: flex;
             flex-direction: column;
             background-color: var(--bg-light);
+            backdrop-filter: blur(16px);
             flex: 1;
             min-height: 0;
+            position: relative;
         }
 
         .chat-header {
@@ -505,7 +510,7 @@
 
         .chat-header-title {
             font-weight: 600;
-            font-size: 15px;
+            font-size: 17px;
             color: var(--text-light);
         }
 
@@ -568,7 +573,7 @@
         .message-bubble {
             padding: 14px 18px;
             border-radius: 16px;
-            font-size: 14px;
+            font-size: 16px;
             line-height: 1.5;
         }
 
@@ -600,7 +605,7 @@
         }
 
         .message-time {
-            font-size: 9px;
+            font-size: 11px;
             color: var(--text-muted);
             padding: 0 4px;
         }
@@ -662,7 +667,7 @@
 
         .upload-preview-details {
             flex: 1;
-            font-size: 11px;
+            font-size: 13px;
         }
 
         .upload-preview-name {
@@ -691,22 +696,22 @@
 
         .input-controls {
             display: flex;
-            gap: 6px;
+            gap: 8px;
         }
 
         .control-btn {
             background-color: var(--bg-gray);
             border: 1px solid var(--border-light);
             color: var(--text-muted);
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-size: 16px;
+            font-size: 20px;
         }
 
         .control-btn:hover {
@@ -715,8 +720,8 @@
         }
 
         .control-btn.active {
-            background-color: rgba(96, 88, 255, 0.1);
-            color: var(--brand-purple);
+            background-color: rgba(79, 70, 229, 0.15);
+            color: var(--brand-purple-hover);
             border-color: var(--brand-purple);
             animation: pulse-border 1.5s infinite ease-in-out;
         }
@@ -729,10 +734,10 @@
             padding: 10px 16px;
             color: var(--text-dark);
             font-family: inherit;
-            font-size: 14px;
+            font-size: 16px;
             outline: none;
             transition: all 0.2s ease;
-            height: 42px;
+            height: 48px;
         }
 
         .chat-input:focus {
@@ -743,17 +748,60 @@
             background-color: var(--brand-purple);
             color: white;
             border: none;
-            height: 42px;
+            height: 48px;
             padding: 0 24px;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 16px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .send-btn:hover {
             background-color: var(--brand-purple-hover);
+        }
+
+        /* Animated Sound Waves */
+        .sound-wave {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            height: 36px;
+            background-color: rgba(79, 70, 229, 0.10);
+            border: 1px solid rgba(79, 70, 229, 0.20);
+            border-radius: 9999px;
+            padding: 0 16px;
+            margin: 0 auto 12px auto;
+            width: fit-content;
+        }
+
+        .sound-wave .bar {
+            width: 3px;
+            height: 8px;
+            background-color: var(--brand-lime);
+            border-radius: 2px;
+            animation: bounce 0.8s infinite ease-in-out alternate;
+        }
+
+        .sound-wave .bar:nth-child(1) { animation-delay: 0.1s; height: 12px; }
+        .sound-wave .bar:nth-child(2) { animation-delay: 0.3s; height: 18px; }
+        .sound-wave .bar:nth-child(3) { animation-delay: 0.5s; height: 24px; }
+        .sound-wave .bar:nth-child(4) { animation-delay: 0.2s; height: 14px; }
+        .sound-wave .bar:nth-child(5) { animation-delay: 0.4s; height: 28px; }
+        .sound-wave .bar:nth-child(6) { animation-delay: 0.6s; height: 20px; }
+        .sound-wave .bar:nth-child(7) { animation-delay: 0.1s; height: 16px; }
+        .sound-wave .bar:nth-child(8) { animation-delay: 0.3s; height: 22px; }
+        .sound-wave .bar:nth-child(9) { animation-delay: 0.5s; height: 10px; }
+        .sound-wave .bar:nth-child(10) { animation-delay: 0.2s; height: 14px; }
+
+        @keyframes bounce {
+            0% {
+                transform: scaleY(0.3);
+            }
+            100% {
+                transform: scaleY(1.1);
+            }
         }
 
         .send-btn:disabled {
@@ -794,7 +842,7 @@
         }
 
         .details-title {
-            font-size: 18px;
+            font-size: 22px;
             font-weight: 700;
             color: var(--text-light);
         }
@@ -842,13 +890,13 @@
         }
 
         .details-price {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 700;
             color: var(--green-price);
         }
 
         .details-category {
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -860,11 +908,11 @@
         }
 
         .details-section-title {
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--bg-dark);
+            color: var(--text-light);
             margin-bottom: 8px;
             border-bottom: 1px solid var(--border-light);
             padding-bottom: 4px;
@@ -875,7 +923,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            font-size: 13px;
+            font-size: 15px;
             color: var(--text-dark);
         }
 
@@ -948,7 +996,7 @@
             border: 1px solid var(--border-light);
             padding: 12px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .review-header {
@@ -978,7 +1026,7 @@
             border: none;
             padding: 14px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -1124,7 +1172,7 @@
         }
         
         .sidebar-title {
-            font-size: 15px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--text-light);
             letter-spacing: 0.05em;
@@ -1135,7 +1183,7 @@
             background: none;
             border: none;
             color: var(--red-error);
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
@@ -1149,12 +1197,12 @@
         
         .new-chat-btn {
             margin: 16px;
-            background-color: rgba(255, 255, 255, 0.05);
+            background-color: var(--brand-purple);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--brand-purple);
             padding: 10px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -1165,8 +1213,8 @@
         }
         
         .new-chat-btn:hover {
-            background-color: var(--brand-purple);
-            border-color: var(--brand-purple);
+            background-color: var(--brand-purple-hover);
+            border-color: var(--brand-purple-hover);
         }
         
         .sessions-list-container {
@@ -1180,39 +1228,39 @@
         
         .session-item {
             padding: 12px;
-            background-color: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.04);
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-light);
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s;
             text-align: left;
-            font-size: 12px;
+            font-size: 14px;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
         
         .session-item:hover, .session-item.active {
-            background-color: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.12);
+            background-color: rgba(0, 76, 237, 0.04);
+            border-color: rgba(0, 76, 237, 0.15);
         }
         
         .session-item.active {
             border-left: 3px solid var(--brand-purple);
-            background-color: rgba(255, 255, 255, 0.08);
+            background-color: rgba(0, 76, 237, 0.06);
         }
         
         .session-id {
             font-weight: 600;
-            color: #ffffff;
+            color: var(--text-dark);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         
         .session-time {
-            font-size: 10px;
-            color: #9ca3af;
+            font-size: 12px;
+            color: var(--text-muted);
         }
 
         /* LOGIN MODAL */
@@ -1267,7 +1315,7 @@
         .login-title {
             font-size: 18px;
             font-weight: 700;
-            color: var(--bg-dark);
+            color: var(--text-light);
             text-align: center;
             margin-bottom: 4px;
         }
@@ -1338,6 +1386,61 @@
             border-radius: 8px;
             border: 1px solid rgba(96, 88, 255, 0.2);
         }
+
+        /* Thinking Bubble Animation styling */
+        .thinking-bubble {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .thinking-bubble .blob-container {
+            display: inline-block;
+            animation: float-y 2s ease-in-out infinite alternate;
+        }
+
+        .thinking-bubble .morphing-blob {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--brand-purple), var(--brand-lime));
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 3s ease-in-out infinite alternate, spin 6s linear infinite;
+            box-shadow: 0 0 40px rgba(0, 62, 199, 0.4);
+            filter: blur(1px);
+        }
+
+        @keyframes morph {
+            0% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+            100% {
+                border-radius: 70% 30% 50% 50% / 30% 70% 40% 60%;
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float-y {
+            0% {
+                transform: translateY(2px);
+            }
+            100% {
+                transform: translateY(-4px);
+            }
+        }
     </style>
 </head>
 <body>
@@ -1406,7 +1509,7 @@
                 <button class="logout-btn" id="logout-btn">Logout</button>
             </div>
             <button class="new-chat-btn" id="new-chat-btn">
-                <span>➕</span> New Chat
+                <span>+</span> New Chat
             </button>
             <div class="sessions-list-container" id="sessions-list">
                 <!-- Session items dynamically rendered -->
@@ -1451,6 +1554,12 @@
                             <span class="message-time">Just Now</span>
                         </div>
                     </div>
+                    <!-- Thinking Bubble Animation -->
+                    <div class="thinking-bubble" id="thinking-bubble">
+                        <div class="blob-container">
+                            <div class="morphing-blob"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Input Box Area -->
@@ -1464,6 +1573,19 @@
                                 <div style="color: var(--text-muted); font-size: 10px;">Camera Upload Attached</div>
                             </div>
                             <button class="upload-preview-remove" id="preview-remove">&times;</button>
+                        </div>
+
+                        <div class="sound-wave" id="sound-wave">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
                         </div>
 
                         <form class="chat-form" id="chat-form">
@@ -1652,7 +1774,7 @@
                 const response = await fetch('/products.json');
                 allProducts = await response.json();
                 console.log(`Successfully loaded ${allProducts.length} catalog products client-side.`);
-                renderCatalogGrid(allProducts.slice(0, 4)); // Display first 4 products in top featured grid
+                renderCatalogGrid(allProducts.slice(0, 5)); // Display first 5 products in top featured grid
             } catch (err) {
                 console.error("Failed to load product catalog JSON:", err);
             }
@@ -1734,12 +1856,12 @@
                     <span class="details-category">${product.category}</span>
                     <span class="details-price">$${product.price.toFixed(2)}</span>
                 </div>
-                <div style="font-size: 13px; color: var(--text-muted); font-weight: 500; display: flex; justify-content: space-between;">
+                <div style="font-size: 15px; color: var(--text-muted); font-weight: 500; display: flex; justify-content: space-between;">
                     <span>SKU: ${product.id}</span>
                     <span>Rating: <strong style="color: #f59e0b;">${stars} ${product.reviews ? product.reviews.rating : 4.5}</strong> (${reviewCount} reviews)</span>
                 </div>
                 
-                <div style="margin-top: 10px; font-size: 13px; font-weight: 600; color: ${product.in_stock ? 'var(--green-price)' : 'var(--red-error)'};">
+                <div style="margin-top: 10px; font-size: 15px; font-weight: 600; color: ${product.in_stock ? 'var(--green-price)' : 'var(--red-error)'};">
                     ${product.in_stock ? `● In Stock (${product.stock_count} units left)` : '● Out of Stock'}
                 </div>
                 
@@ -1752,7 +1874,7 @@
 
                 <div>
                     <h4 class="details-section-title">Description</h4>
-                    <p style="font-size: 13px; line-height: 1.6; color: var(--text-dark);">${product.description}</p>
+                    <p style="font-size: 15px; line-height: 1.6; color: var(--text-dark);">${product.description}</p>
                 </div>
 
                 <div class="variations-container">
@@ -1855,24 +1977,37 @@
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
             recognition = new SpeechRec();
             recognition.continuous = false;
-            recognition.interimResults = false;
+            recognition.interimResults = true;
             recognition.lang = 'en-US';
+
+            const soundWave = document.getElementById('sound-wave');
 
             recognition.onstart = () => {
                 voiceActive = true;
                 micBtn.classList.add('active');
+                soundWave.style.display = 'flex';
                 chatInput.placeholder = "Listening to your voice...";
             };
 
             recognition.onend = () => {
                 voiceActive = false;
                 micBtn.classList.remove('active');
+                soundWave.style.display = 'none';
                 chatInput.placeholder = "Type your request here...";
+                chatInput.focus();
             };
 
             recognition.onresult = (event) => {
-                const resultText = event.results[0][0].transcript;
-                chatInput.value = resultText;
+                let finalTranscript = '';
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript;
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+                chatInput.value = finalTranscript || interimTranscript;
             };
 
             recognition.onerror = (event) => {
@@ -1891,10 +2026,15 @@
             micBtn.style.display = 'none';
         }
 
+        function generateSessionId() {
+            // Generate a random 18-digit numeric string to fit comfortably in a uint64
+            return Math.floor(Math.random() * 900000000000000000 + 100000000000000000).toString();
+        }
+
         // Login & Sessions State
         let loggedInUser = null;
         let isLoggedIn = false;
-        let chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+        let chatSessionId = generateSessionId();
 
         chatForm.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -1914,6 +2054,8 @@
             
             // Show loader
             progress.style.display = 'block';
+            document.getElementById('thinking-bubble').style.display = 'flex';
+            chatHistoryScroll.scrollTop = chatHistoryScroll.scrollHeight;
             chatInput.disabled = true;
             sendBtn.disabled = true;
 
@@ -1928,23 +2070,99 @@
                     })
                 });
                 
-                const data = await response.json();
+                if (!response.ok) {
+                    const text = await response.text();
+                    addErrorMessage("Server Error", text || "Failed to communicate with agent gateway.");
+                    return;
+                }
+
+                // Add empty agent bubble
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `message agent`;
+                const bubble = document.createElement('div');
+                bubble.className = 'message-bubble';
+                bubble.innerHTML = "...";
+                msgDiv.appendChild(bubble);
                 
-                if (response.ok && data.text) {
-                    if (data.text.includes("AGENT_ERROR") || data.text.includes("Error 404") || data.text.includes("API call failed")) {
-                        addErrorMessage("Execution Failure", data.text);
-                    } else {
-                        addMessage(data.text, 'agent', data.a2ui);
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'message-time';
+                timeSpan.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                msgDiv.appendChild(timeSpan);
+                chatMessages.appendChild(msgDiv);
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder("utf-8");
+                let buffer = "";
+                let a2uiPayload = "";
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split("\n");
+                    buffer = lines.pop(); // save incomplete line
+
+                    for (const line of lines) {
+                        const trimmed = line.trim();
+                        if (trimmed.startsWith("data: ")) {
+                            const dataStr = trimmed.substring(6).trim();
+                            if (dataStr === "[DONE]") {
+                                continue;
+                            }
+                            try {
+                                const event = JSON.parse(dataStr);
+                                if (event.text !== undefined) {
+                                    bubble.innerHTML = event.text.trim().replace(/\n/g, '<br>');
+                                }
+                                if (event.a2ui) {
+                                    a2uiPayload = event.a2ui;
+                                }
+                            } catch (e) {
+                                // Ignore partial json errors
+                            }
+                        }
                     }
-                } else {
-                    const errMsg = data.error || "Server failed to process command.";
-                    addErrorMessage("Server Error", errMsg);
+                    chatHistoryScroll.scrollTop = chatHistoryScroll.scrollHeight;
+                }
+
+                if (a2uiPayload) {
+                    try {
+                        const cleanStr = a2uiPayload.replace(/<a2ui-json>|<\/a2ui-json>/g, '').trim();
+                        const a2uiArray = JSON.parse(cleanStr);
+                        let htmlContent = '';
+                        let height = 550;
+                        
+                        for (const action of a2uiArray) {
+                            if (action.surfaceUpdate && action.surfaceUpdate.components) {
+                                for (const comp of action.surfaceUpdate.components) {
+                                    if (comp.webFrameSrcdoc) {
+                                        htmlContent = comp.webFrameSrcdoc.htmlContent.literalString;
+                                        height = comp.webFrameSrcdoc.height || 550;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        
+                        if (htmlContent) {
+                            const iframeContainer = document.createElement('div');
+                            iframeContainer.className = 'a2ui-iframe-container';
+                            iframeContainer.innerHTML = `
+                                <iframe class="a2ui-iframe" style="height: ${height}px" srcdoc="${htmlContent.replace(/"/g, '&quot;')}"></iframe>
+                            `;
+                            msgDiv.insertBefore(iframeContainer, msgDiv.lastChild);
+                        }
+                    } catch (e) {
+                        console.error("Error parsing A2UI payload:", e);
+                    }
                 }
             } catch (err) {
                 console.error(err);
                 addErrorMessage("Network Exception", "Failed to communicate with agent gateway. Check server logs.");
             } finally {
                 progress.style.display = 'none';
+                document.getElementById('thinking-bubble').style.display = 'none';
                 chatInput.disabled = false;
                 sendBtn.disabled = false;
                 if (isLoggedIn) {
@@ -1988,7 +2206,7 @@
                     }
                 } catch (e) {
                     console.error("Error parsing A2UI payload:", e);
-                    console.error("Payload string that failed parsing:", cleanStr);
+                    console.error("Payload string that failed parsing:", a2ui);
                 }
             }
             
@@ -2066,7 +2284,7 @@
                 sidebarPanel.classList.add('active');
                 
                 // Start a fresh chat session for this logged-in session
-                chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+                chatSessionId = generateSessionId();
                 chatMessages.innerHTML = '';
                 
                 // Welcome user
@@ -2087,7 +2305,7 @@
             sidebarPanel.classList.remove('active');
             
             // Start fresh guest session
-            chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+            chatSessionId = generateSessionId();
             chatMessages.innerHTML = '';
             
             addMessage("You have logged out. Experiencing catalog search as a guest.", "agent");
@@ -2096,7 +2314,7 @@
         logoutBtn.addEventListener('click', performLogout);
 
         newChatBtn.addEventListener('click', () => {
-            chatSessionId = 'session_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+            chatSessionId = generateSessionId();
             chatMessages.innerHTML = '';
             
             // Update UI list highlight
