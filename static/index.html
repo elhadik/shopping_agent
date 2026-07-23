@@ -883,6 +883,14 @@
             object-fit: cover;
         }
 
+        .details-product-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: 16px 0 10px 0;
+            line-height: 1.25;
+        }
+
         .details-meta-row {
             display: flex;
             justify-content: space-between;
@@ -1874,6 +1882,7 @@
                 <div class="details-img-container">
                     <img src="${product.image_url}" alt="${product.name}" class="details-img">
                 </div>
+                <h2 class="details-product-name">${product.name}</h2>
                 <div class="details-meta-row">
                     <span class="details-category">${product.category}</span>
                     <span class="details-price">$${product.price.toFixed(2)}</span>
