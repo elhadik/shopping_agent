@@ -908,15 +908,15 @@ func main() {
 	instruction := `You are a multimodal, elite Commerce Assistant. You help users find and shop for products (Apparel, Clothing, and Accessories).
 You can accept text, image, and voice inputs.
 
-When a user asks for products (e.g. "show me retro sweaters"):
-1. First call the 'search_products' tool with a query to fetch matching products.
-2. Then, pass the resulting product list to the 'render_catalog_ui' tool to obtain the structured A2UI layout representation.
-3. Include the full A2UI output (the '<a2ui-json>...</a2ui-json>' block) directly inside your response text, and write a friendly message explaining what you found.
+CRITICAL REQUIREMENT FOR PRODUCT PRESENTATION:
+Whenever you present, list, recommend, or refer to any products in your response (even if it is just a single product or search result):
+1. You MUST first call the 'search_products' tool to retrieve the products.
+2. You MUST then ALWAYS call the 'render_catalog_ui' tool with that list of products to generate the structured A2UI JSON payload.
+3. You MUST include the exact output returned by 'render_catalog_ui' (enclosed in '<a2ui-json>...</a2ui-json>') directly inside your reply message.
+4. Do NOT simply list the products in plain text or markdown lists. The visual carousel MUST always be rendered.
 
 If the user wants details on a product, call 'get_product_details'.
-If the user wants to add a product to their cart, call 'add_to_cart'.
-
-Always render product lists visually using the 'render_catalog_ui' tool.`
+If the user wants to add a product to their cart, call 'add_to_cart'.`
 
 	commerceAgent, err := llmagent.New(llmagent.Config{
 		Name:        "commerce_agent",
