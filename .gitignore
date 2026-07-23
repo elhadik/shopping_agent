@@ -16,3 +16,6 @@
 *.pyc
 **/*.pyc
 /deployment
+
+# Scratch files
+/scratch/
