@@ -1771,7 +1771,7 @@
         // Fetch products.json on startup to allow client-side searching and details retrieval
         async function initCatalog() {
             try {
-                const response = await fetch('/products.json');
+                const response = await fetch('/products.json?v=' + Date.now());
                 allProducts = await response.json();
                 console.log(`Successfully loaded ${allProducts.length} catalog products client-side.`);
                 renderCatalogGrid(allProducts.slice(0, 5)); // Display first 5 products in top featured grid
