@@ -17,7 +17,6 @@ import (
 
 	modelarmor "cloud.google.com/go/modelarmor/apiv1"
 	"cloud.google.com/go/modelarmor/apiv1/modelarmorpb"
-	"golang.org/x/oauth2"
 	"google.golang.org/api/option"
 )
 
@@ -158,9 +157,7 @@ func filterPromptWithModelArmor(ctx context.Context, templateName, promptText, t
 		endpoint = fmt.Sprintf("modelarmor.%s.rep.googleapis.com:443", location)
 	}
 
-	client, err := modelarmor.NewClient(ctx, option.WithEndpoint(endpoint), option.WithTokenSource(
-		oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token}),
-	))
+	client, err := modelarmor.NewClient(ctx, option.WithEndpoint(endpoint))
 	if err != nil {
 		return "", fmt.Errorf("failed to create model armor client: %w", err)
 	}

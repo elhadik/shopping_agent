@@ -1700,16 +1700,31 @@
         let recognition = null;
         let allProducts = []; // Loaded dynamically from products.json
 
-        // Message Listener to catch events from A2UI iframe
         window.addEventListener('message', function(event) {
             if (event.data) {
                 if (event.data.type === 'ui_action') {
                     console.log("Captured UI Action from A2UI iframe:", event.data);
                 } else if (event.data.type === 'view_detail') {
                     console.log("A2UI requested product details for:", event.data.productId);
+                    if (event.data.product) {
+                        const existingIdx = allProducts.findIndex(p => p.id === event.data.product.id);
+                        if (existingIdx !== -1) {
+                            allProducts[existingIdx] = event.data.product;
+                        } else {
+                            allProducts.push(event.data.product);
+                        }
+                    }
                     openProductDetails(event.data.productId);
                 } else if (event.data.type === 'add_to_cart') {
                     console.log("A2UI requested adding to cart:", event.data.productId);
+                    if (event.data.product) {
+                        const existingIdx = allProducts.findIndex(p => p.id === event.data.product.id);
+                        if (existingIdx !== -1) {
+                            allProducts[existingIdx] = event.data.product;
+                        } else {
+                            allProducts.push(event.data.product);
+                        }
+                    }
                     addProductToCart(event.data.productId);
                 }
             }
@@ -1833,6 +1848,13 @@
                     "3-year extended structural warranty included"
                 ];
                 sizes = ["Standard Fit", "XL Comfort"];
+            } else if (product.category === 'Apparel' || product.category === 'Clothing') {
+                bullets = [
+                    "Premium, breathable cotton-rich fabric blend",
+                    "Pre-shrunk finish for long-lasting fit and shape retention",
+                    "Machine washable with color-safe detergent"
+                ];
+                sizes = ["Small (S)", "Medium (M)", "Large (L)", "Extra Large (XL)"];
             } else {
                 bullets = [
                     "High efficiency Energy Star rated components",

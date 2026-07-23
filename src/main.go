@@ -11,14 +11,12 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"strconv"
 	"strings"
 	"time"
 
 	modelarmor "cloud.google.com/go/modelarmor/apiv1"
 	modelarmorpb "cloud.google.com/go/modelarmor/apiv1/modelarmorpb"
-	"golang.org/x/oauth2"
 	"google.golang.org/api/option"
 
 	"google.golang.org/adk/v2/agent"
@@ -665,12 +663,20 @@ const htmlTemplate = `<!DOCTYPE html>
     <div class="container">
         <div class="product-grid">
             {{range .Products}}
-            <div class="product-card" id="card-{{.ID}}">
+            <div class="product-card" id="card-{{.ID}}"
+                 data-id="{{.ID}}"
+                 data-name="{{.Name}}"
+                 data-image-url="{{.ImageURL}}"
+                 data-category="{{.Category}}"
+                 data-price="{{.Price}}"
+                 data-description="{{.Description}}"
+                 data-color="{{.Color}}"
+                 data-instock="{{.InStock}}">
                 <div class="img-container" onclick="viewDetail('{{.ID}}')">
                     <img class="product-img" src="{{.ImageURL}}" alt="{{.Name}}">
                 </div>
                 <div class="product-info">
-                    <h3 class="product-name" onclick="viewDetail('{{.ID}}')">{{.Name}}</h3>
+                    <h3 class="product-name" onclick="viewDetail('{{.ID}}')">${{.Name}}</h3>
                     <div class="card-footer">
                         <span class="product-price">${{printf "%.2f" .Price}}</span>
                         <button class="btn-add" onclick="addToCart('{{.ID}}', '{{.Name}}')">Add to Cart</button>
@@ -697,12 +703,38 @@ const htmlTemplate = `<!DOCTYPE html>
             }, 2000);
 
             console.log("[UI Action] Added to cart: " + id + " (" + name + ")");
+            
+            const card = document.getElementById('card-' + id);
+            const product = {
+                id: card.getAttribute('data-id'),
+                name: card.getAttribute('data-name'),
+                image_url: card.getAttribute('data-image-url'),
+                category: card.getAttribute('data-category'),
+                price: parseFloat(card.getAttribute('data-price') || '0'),
+                description: card.getAttribute('data-description'),
+                color: card.getAttribute('data-color'),
+                in_stock: card.getAttribute('data-instock') === 'true',
+                stock_count: 5
+            };
+            
             // Notify parent page to increment cart count
-            window.parent.postMessage({ type: 'add_to_cart', productId: id, productName: name }, '*');
+            window.parent.postMessage({ type: 'add_to_cart', productId: id, productName: name, product: product }, '*');
         }
 
         function viewDetail(id) {
-            window.parent.postMessage({ type: 'view_detail', productId: id }, '*');
+            const card = document.getElementById('card-' + id);
+            const product = {
+                id: card.getAttribute('data-id'),
+                name: card.getAttribute('data-name'),
+                image_url: card.getAttribute('data-image-url'),
+                category: card.getAttribute('data-category'),
+                price: parseFloat(card.getAttribute('data-price') || '0'),
+                description: card.getAttribute('data-description'),
+                color: card.getAttribute('data-color'),
+                in_stock: card.getAttribute('data-instock') === 'true',
+                stock_count: 5
+            };
+            window.parent.postMessage({ type: 'view_detail', productId: id, product: product }, '*');
         }
 
         // Click-to-drag-to-scroll logic for horizontal scrolling row
@@ -942,29 +974,8 @@ func createModelArmorPlugin(ctx context.Context) (*plugin.Plugin, error) {
 		endpoint = fmt.Sprintf("modelarmor.%s.rep.googleapis.com:443", location)
 	}
 
-	var clientOpt option.ClientOption
-	// Check if gcloud is in the system PATH
-	_, err := exec.LookPath("gcloud")
-	if err == nil {
-		// Local development: use gcloud to fetch local access token
-		log.Println("[Model Armor Plugin] Local environment detected. Fetching access token via gcloud...")
-		accCmd := exec.Command("gcloud", "auth", "print-access-token")
-		accBytes, err := accCmd.Output()
-		if err != nil {
-			return nil, fmt.Errorf("failed to fetch local access token via gcloud: %w", err)
-		}
-		accessToken := strings.TrimSpace(string(accBytes))
-		clientOpt = option.WithTokenSource(
-			oauth2.StaticTokenSource(&oauth2.Token{AccessToken: accessToken}),
-		)
-	} else {
-		// Production container: use Application Default Credentials (ADC)
-		log.Println("[Model Armor Plugin] Production environment detected. Using Application Default Credentials...")
-		clientOpt = option.WithScopes("https://www.googleapis.com/auth/cloud-platform")
-	}
-
-	log.Printf("[Model Armor Plugin] Initializing Model Armor client for template: %s at endpoint: %s\n", templateName, endpoint)
-	client, err := modelarmor.NewClient(ctx, option.WithEndpoint(endpoint), clientOpt)
+	log.Println("[Model Armor Plugin] Initializing Model Armor client using Application Default Credentials...")
+	client, err := modelarmor.NewClient(ctx, option.WithEndpoint(endpoint))
 	if err != nil {
 		return nil, fmt.Errorf("failed to create Model Armor client: %w", err)
 	}
