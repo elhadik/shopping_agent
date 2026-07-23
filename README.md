@@ -16,6 +16,7 @@ The architecture integrates a suite of Google Cloud and Gemini Enterprise compon
 *   **Agent Gateway** — Secure API management and request prefix translation.
 *   **Model Armor** & **Sensitive Data Protection (SDP)** — Safety inspection, prompt sanitization, and PII masking.
 *   **Cloud Run** — Packaging the Go ADK container for scalable runtime hosting.
+*   **Model Context Protocol (MCP)** — Connecting the Go ADK agent to a live, production-grade BigCommerce Storefront B2C database to fetch live apparel catalogs, product photos, and inventory in real-time.
 
 ### Development Tools Used:
 *   **Antigravity** — High-performance AI coding assistant and agent pair programmer.
