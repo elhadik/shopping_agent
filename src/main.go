@@ -8,9 +8,13 @@ import (
 	"fmt"
 	"html/template"
 	"log"
+	"io"
+	"net/http"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
+	"time"
 
 	modelarmor "cloud.google.com/go/modelarmor/apiv1"
 	modelarmorpb "cloud.google.com/go/modelarmor/apiv1/modelarmorpb"
@@ -90,54 +94,213 @@ type SearchResult struct {
 	Products []Product `json:"products"`
 }
 
-func searchProductsTool(ctx agent.Context, args SearchArgs) (SearchResult, error) {
+func getMCPURL() string {
+	url := os.Getenv("BIGCOMMERCE_MCP_URL")
+	if url == "" {
+		return "https://store-z55culidos-508241.mybigcommerce.com/api/mcp"
+	}
+	return url
+}
+
+func callBigCommerceMCP(toolName string, args interface{}) (json.RawMessage, error) {
+	// 1. Initialize session
+	initPayload := map[string]interface{}{
+		"jsonrpc": "2.0",
+		"id":      1,
+		"method":  "initialize",
+		"params": map[string]interface{}{
+			"protocolVersion": "2024-11-05",
+			"capabilities":    map[string]interface{}{},
+			"clientInfo":      map[string]string{"name": "go-adk-client", "version": "1.0"},
+		},
+	}
+	initBytes, err := json.Marshal(initPayload)
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal init payload: %w", err)
+	}
+
+	req, err := http.NewRequest("POST", getMCPURL(), bytes.NewBuffer(initBytes))
+	if err != nil {
+		return nil, fmt.Errorf("failed to create init request: %w", err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json, text/event-stream")
+
+	client := &http.Client{Timeout: 15 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("failed to execute init request: %w", err)
+	}
+	defer resp.Body.Close()
+
+	sessionID := resp.Header.Get("Mcp-Session-Id")
+	if sessionID == "" {
+		return nil, fmt.Errorf("failed to get Mcp-Session-Id header from server response")
+	}
+
+	// 2. Call Tool
+	callPayload := map[string]interface{}{
+		"jsonrpc": "2.0",
+		"id":      2,
+		"method":  "tools/call",
+		"params": map[string]interface{}{
+			"name":      toolName,
+			"arguments": args,
+		},
+	}
+	callBytes, err := json.Marshal(callPayload)
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal call payload: %w", err)
+	}
+
+	callReq, err := http.NewRequest("POST", getMCPURL(), bytes.NewBuffer(callBytes))
+	if err != nil {
+		return nil, fmt.Errorf("failed to create call request: %w", err)
+	}
+	callReq.Header.Set("Content-Type", "application/json")
+	callReq.Header.Set("Accept", "application/json, text/event-stream")
+	callReq.Header.Set("Mcp-Session-Id", sessionID)
+
+	callResp, err := client.Do(callReq)
+	if err != nil {
+		return nil, fmt.Errorf("failed to execute call request: %w", err)
+	}
+	defer callResp.Body.Close()
+
+	if callResp.StatusCode != http.StatusOK {
+		bodyBytes, _ := io.ReadAll(callResp.Body)
+		return nil, fmt.Errorf("tool call returned status code %d: %s", callResp.StatusCode, string(bodyBytes))
+	}
+
+	// Read EventStream data line
+	scanner := bufio.NewScanner(callResp.Body)
+	for scanner.Scan() {
+		line := scanner.Text()
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "data:") {
+			dataJSON := strings.TrimSpace(trimmed[5:])
+			return json.RawMessage(dataJSON), nil
+		}
+	}
+
+	if err := scanner.Err(); err != nil {
+		return nil, fmt.Errorf("error reading tool call response stream: %w", err)
+	}
+
+	return nil, fmt.Errorf("no data line found in tool call response stream")
+}
+
+type MCPContentResource struct {
+	URI      string `json:"uri"`
+	MimeType string `json:"mimeType"`
+	Text     string `json:"text"`
+}
+
+type MCPContent struct {
+	Type     string             `json:"type"`
+	Text     string             `json:"text"`
+	Resource MCPContentResource `json:"resource"`
+}
+
+type MCPToolResult struct {
+	Content []MCPContent `json:"content"`
+	IsError bool         `json:"isError"`
+}
+
+type MCPJSONRPCResponse struct {
+	JSONRPC string        `json:"jsonrpc"`
+	ID      int           `json:"id"`
+	Result  MCPToolResult `json:"result"`
+}
+
+type BCProduct struct {
+	EntityID       int      `json:"entityId"`
+	Name           string   `json:"name"`
+	Price          string   `json:"price"`
+	Description    string   `json:"description"`
+	ProductOptions []interface{} `json:"productOptions"`
+}
+
+type BCSearchProductsResult struct {
+	Products []BCProduct `json:"products"`
+	Success  bool        `json:"success"`
+}
+
+func parsePrice(priceStr string) float64 {
+	parts := strings.Fields(priceStr)
+	if len(parts) == 0 {
+		return 0.0
+	}
+	val, err := strconv.ParseFloat(parts[0], 64)
+	if err != nil {
+		return 0.0
+	}
+	return val
+}
+
+func mapBCProductsToProducts(bcProducts []BCProduct, contents []MCPContent) []Product {
 	var results []Product
-	queryLower := strings.ToLower(args.Query)
-	words := strings.Fields(queryLower)
-	if len(words) == 0 {
+	for _, bcp := range bcProducts {
+		idStr := strconv.Itoa(bcp.EntityID)
+		
+		// Find matching image resource from the resources list
+		imageURL := ""
+		productPath := fmt.Sprintf("/products/%d/", bcp.EntityID)
+		for _, c := range contents {
+			if c.Type == "resource" && strings.Contains(c.Resource.URI, productPath) {
+				imageURL = c.Resource.URI
+				break
+			}
+		}
+		
+		results = append(results, Product{
+			ID:          idStr,
+			Name:        bcp.Name,
+			Price:       parsePrice(bcp.Price),
+			ImageURL:    imageURL,
+			Description: bcp.Description,
+			InStock:     true,
+			StockCount:  99,
+		})
+	}
+	return results
+}
+
+func searchProductsTool(ctx agent.Context, args SearchArgs) (SearchResult, error) {
+	mcpArgs := map[string]interface{}{
+		"term": args.Query,
+	}
+	
+	rawJSON, err := callBigCommerceMCP("search_products", mcpArgs)
+	if err != nil {
+		log.Printf("MCP Search Products error: %v", err)
+		return SearchResult{Products: nil}, err
+	}
+	
+	var rpcResp MCPJSONRPCResponse
+	if err := json.Unmarshal(rawJSON, &rpcResp); err != nil {
+		return SearchResult{Products: nil}, fmt.Errorf("failed to unmarshal JSON-RPC response: %w", err)
+	}
+	
+	if rpcResp.Result.IsError {
+		errMsg := "unknown MCP tool error"
+		if len(rpcResp.Result.Content) > 0 {
+			errMsg = rpcResp.Result.Content[0].Text
+		}
+		return SearchResult{Products: nil}, fmt.Errorf("MCP tool error: %s", errMsg)
+	}
+	
+	if len(rpcResp.Result.Content) == 0 {
 		return SearchResult{Products: nil}, nil
 	}
-
-	for _, p := range products {
-		nameLower := strings.ToLower(p.Name)
-		categoryLower := strings.ToLower(p.Category)
-		descLower := strings.ToLower(p.Description)
-		colorLower := strings.ToLower(p.Color)
-
-		matchCount := 0
-		meaningfulWords := 0
-		for _, w := range words {
-			// Skip common search command verbs and noise words
-			if w == "show" || w == "me" || w == "find" || w == "search" || w == "for" || w == "a" || w == "an" || w == "the" || w == "furniture" {
-				continue
-			}
-			meaningfulWords++
-			if strings.Contains(nameLower, w) ||
-				strings.Contains(categoryLower, w) ||
-				strings.Contains(descLower, w) ||
-				strings.Contains(colorLower, w) {
-				matchCount++
-			}
-		}
-
-		// If the query was only noise words, fall back to simple substring match of the query
-		if meaningfulWords == 0 {
-			if strings.Contains(nameLower, queryLower) ||
-				strings.Contains(categoryLower, queryLower) ||
-				strings.Contains(descLower, queryLower) ||
-				strings.Contains(colorLower, queryLower) {
-				results = append(results, p)
-			}
-		} else if matchCount > 0 {
-			results = append(results, p)
-		}
+	
+	var searchRes BCSearchProductsResult
+	if err := json.Unmarshal([]byte(rpcResp.Result.Content[0].Text), &searchRes); err != nil {
+		return SearchResult{Products: nil}, fmt.Errorf("failed to unmarshal BC search result: %w", err)
 	}
-
-	// Limit to top 15 results
-	if len(results) > 15 {
-		results = results[:15]
-	}
-	return SearchResult{Products: results}, nil
+	
+	mappedProducts := mapBCProductsToProducts(searchRes.Products, rpcResp.Result.Content)
+	return SearchResult{Products: mappedProducts}, nil
 }
 
 // DetailsArgs defines the arguments for get_product_details.
@@ -147,12 +310,66 @@ type DetailsArgs struct {
 
 // getProductDetailsTool returns details of a single product.
 func getProductDetailsTool(ctx agent.Context, args DetailsArgs) (Product, error) {
-	for _, p := range products {
-		if p.ID == args.ProductID {
-			return p, nil
-		}
+	entityID, err := strconv.Atoi(args.ProductID)
+	if err != nil {
+		return Product{}, fmt.Errorf("invalid product ID: %s", args.ProductID)
 	}
-	return Product{}, fmt.Errorf("product not found: %s", args.ProductID)
+	
+	mcpArgs := map[string]interface{}{
+		"id":            entityID,
+		"option_values": []interface{}{},
+	}
+	
+	rawJSON, err := callBigCommerceMCP("get_product_details", mcpArgs)
+	if err != nil {
+		log.Printf("MCP Get Product Details error: %v", err)
+		return Product{}, err
+	}
+	
+	var rpcResp MCPJSONRPCResponse
+	if err := json.Unmarshal(rawJSON, &rpcResp); err != nil {
+		return Product{}, fmt.Errorf("failed to unmarshal JSON-RPC response: %w", err)
+	}
+	
+	if rpcResp.Result.IsError {
+		errMsg := "unknown MCP tool error"
+		if len(rpcResp.Result.Content) > 0 {
+			errMsg = rpcResp.Result.Content[0].Text
+		}
+		return Product{}, fmt.Errorf("MCP tool error: %s", errMsg)
+	}
+	
+	if len(rpcResp.Result.Content) == 0 {
+		return Product{}, fmt.Errorf("product not found: %s", args.ProductID)
+	}
+	
+	type BCProductDetails struct {
+		Images   []string `json:"images"`
+		Variants []struct {
+			EntityID int `json:"entityId"`
+		} `json:"variants"`
+	}
+	
+	type BCGetProductDetailsResult struct {
+		Product BCProductDetails `json:"product"`
+		Success bool             `json:"success"`
+	}
+	
+	var detailsRes BCGetProductDetailsResult
+	if err := json.Unmarshal([]byte(rpcResp.Result.Content[0].Text), &detailsRes); err != nil {
+		return Product{}, fmt.Errorf("failed to unmarshal BC details result: %w", err)
+	}
+	
+	imageURL := ""
+	if len(detailsRes.Product.Images) > 0 {
+		imageURL = detailsRes.Product.Images[0]
+	}
+	
+	return Product{
+		ID:       args.ProductID,
+		ImageURL: imageURL,
+		InStock:  true,
+	}, nil
 }
 
 // AddToCartArgs defines the arguments for add_to_cart.
@@ -169,20 +386,89 @@ type AddToCartResult struct {
 
 // addToCartTool simulates adding an item to the shopping cart.
 func addToCartTool(ctx agent.Context, args AddToCartArgs) (AddToCartResult, error) {
-	qty := args.Quantity
-	if qty <= 0 {
-		qty = 1
+	entityID, err := strconv.Atoi(args.ProductID)
+	if err != nil {
+		return AddToCartResult{}, fmt.Errorf("invalid product ID: %s", args.ProductID)
 	}
-	for _, p := range products {
-		if p.ID == args.ProductID {
-			cost := p.Price * float64(qty)
-			return AddToCartResult{
-				Message: fmt.Sprintf("Successfully added %d x %s to your cart!", qty, p.Name),
-				Total:   cost,
-			}, nil
+	
+	variantID := 0
+	detailsArgs := map[string]interface{}{
+		"id":            entityID,
+		"option_values": []interface{}{},
+	}
+	detailsRaw, err := callBigCommerceMCP("get_product_details", detailsArgs)
+	if err == nil {
+		var rpcResp MCPJSONRPCResponse
+		if json.Unmarshal(detailsRaw, &rpcResp) == nil && len(rpcResp.Result.Content) > 0 {
+			type BCProductDetails struct {
+				Variants []struct {
+					EntityID int `json:"entityId"`
+				} `json:"variants"`
+			}
+			type BCGetProductDetailsResult struct {
+				Product BCProductDetails `json:"product"`
+			}
+			var detailsRes BCGetProductDetailsResult
+			if json.Unmarshal([]byte(rpcResp.Result.Content[0].Text), &detailsRes) == nil {
+				if len(detailsRes.Product.Variants) > 0 {
+					variantID = detailsRes.Product.Variants[0].EntityID
+				}
+			}
 		}
 	}
-	return AddToCartResult{}, fmt.Errorf("product not found: %s", args.ProductID)
+
+	mcpArgs := map[string]interface{}{
+		"item": map[string]interface{}{
+			"quantity":        args.Quantity,
+			"productEntityId": entityID,
+			"variantEntityId": variantID,
+			"selectedOptions": map[string]interface{}{
+				"checkboxes":          []interface{}{},
+				"dateFields":          []interface{}{},
+				"multiLineTextFields": []interface{}{},
+				"multipleChoices":     []interface{}{},
+				"numberFields":        []interface{}{},
+				"textFields":          []interface{}{},
+			},
+		},
+	}
+	
+	rawJSON, err := callBigCommerceMCP("add_item_to_cart", mcpArgs)
+	if err != nil {
+		log.Printf("MCP Add to Cart error: %v", err)
+		return AddToCartResult{}, err
+	}
+	
+	var rpcResp MCPJSONRPCResponse
+	if err := json.Unmarshal(rawJSON, &rpcResp); err != nil {
+		return AddToCartResult{}, fmt.Errorf("failed to unmarshal JSON-RPC response: %w", err)
+	}
+	
+	if rpcResp.Result.IsError {
+		errMsg := "unknown MCP tool error"
+		if len(rpcResp.Result.Content) > 0 {
+			errMsg = rpcResp.Result.Content[0].Text
+		}
+		return AddToCartResult{}, fmt.Errorf("MCP tool error: %s", errMsg)
+	}
+	
+	type BCCartResponse struct {
+		Cart struct {
+			Amount struct {
+				Value float64 `json:"value"`
+			} `json:"amount"`
+		} `json:"cart"`
+	}
+	
+	var cartRes BCCartResponse
+	if err := json.Unmarshal([]byte(rpcResp.Result.Content[0].Text), &cartRes); err != nil {
+		return AddToCartResult{}, fmt.Errorf("failed to unmarshal BC cart response: %w", err)
+	}
+	
+	return AddToCartResult{
+		Message: fmt.Sprintf("Successfully added item to your BigCommerce cart!"),
+		Total:   cartRes.Cart.Amount.Value,
+	}, nil
 }
 
 // RenderArgs defines the arguments for render_catalog_ui.
@@ -586,10 +872,10 @@ func main() {
 	}
 
 	// 5. Initialize the Agent
-	instruction := `You are a multimodal, elite Commerce Assistant. You help users find and shop for products (Furniture and Electronics).
+	instruction := `You are a multimodal, elite Commerce Assistant. You help users find and shop for products (Apparel, Clothing, and Accessories).
 You can accept text, image, and voice inputs.
 
-When a user asks for products (e.g. "show me patio furniture"):
+When a user asks for products (e.g. "show me retro sweaters"):
 1. First call the 'search_products' tool with a query to fetch matching products.
 2. Then, pass the resulting product list to the 'render_catalog_ui' tool to obtain the structured A2UI layout representation.
 3. Include the full A2UI output (the '<a2ui-json>...</a2ui-json>' block) directly inside your response text, and write a friendly message explaining what you found.

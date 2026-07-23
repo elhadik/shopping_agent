@@ -32,6 +32,10 @@ var (
 )
 
 func resolveCachedAgentBaseURL() (string, error) {
+	if localURL := os.Getenv("LOCAL_AGENT_URL"); localURL != "" {
+		return localURL, nil
+	}
+
 	cacheMu.RLock()
 	if cachedAgentBaseURL != "" {
 		url := cachedAgentBaseURL
@@ -537,6 +541,21 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 
 		dataJSON := strings.TrimPrefix(line, "data:")
 		dataJSON = strings.TrimSpace(dataJSON)
+
+		// Check for error payload first
+		var rawMap map[string]interface{}
+		if err := json.Unmarshal([]byte(dataJSON), &rawMap); err == nil {
+			if errMsg, ok := rawMap["error"].(string); ok {
+				log.Printf("Agent returned error event: %s\n", errMsg)
+				clientPayload := map[string]string{
+					"error": errMsg,
+				}
+				payloadBytes, _ := json.Marshal(clientPayload)
+				fmt.Fprintf(w, "data: %s\n\n", string(payloadBytes))
+				flusher.Flush()
+				continue
+			}
+		}
 
 		// Parse the ADKEvent
 		var ev ADKEvent

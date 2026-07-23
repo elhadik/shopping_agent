@@ -1,100 +1,82 @@
 [
   {
-    "id": "PROD-001",
-    "name": "Outdoor Wicker Sofa 1",
-    "category": "Furniture",
-    "price": 469.99,
-    "image_url": "https://images.unsplash.com/photo-1581428982868-e410dd047a90?w=500",
-    "description": "Premium outdoor wicker sofa 1 suitable for indoor and outdoor staging.",
-    "color": "Brown",
+    "id": "238",
+    "name": "Iridescent Aura Ruffled Blouse",
+    "category": "Apparel",
+    "price": 66.67,
+    "image_url": "https://cdn11.bigcommerce.com/s-z55culidos/images/stencil/500w/products/238/499/gals_-_tops_-_4_-_a__50968__52973.1728399530.jpg",
+    "description": "Tailored fit to accentuate the silhouette. Full-length sleeves with buttons.",
+    "color": "Iridescent",
     "in_stock": true,
-    "stock_count": 7,
+    "stock_count": 12,
     "reviews": {
-      "rating": 4.3,
-      "count": 185,
-      "comments": [
-        "Exceeded my expectations, beautiful color.",
-        "Assembly took some time but the instructions were clear."
-      ]
+      "rating": 4.8,
+      "count": 24,
+      "comments": ["Super beautiful!", "Love the fabric."]
     }
   },
   {
-    "id": "PROD-002",
-    "name": "Patio Dining Table 1",
-    "category": "Furniture",
-    "price": 293.99,
-    "image_url": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=500",
-    "description": "Premium patio dining table 1 suitable for indoor and outdoor staging.",
-    "color": "Blue",
-    "in_stock": true,
-    "stock_count": 3,
-    "reviews": {
-      "rating": 4.3,
-      "count": 90,
-      "comments": [
-        "A perfect addition to my outdoor patio space.",
-        "Extremely comfortable and sturdy!",
-        "Assembly took some time but the instructions were clear."
-      ]
-    }
-  },
-  {
-    "id": "PROD-003",
-    "name": "Outdoor Lounge Chair 1",
-    "category": "Furniture",
-    "price": 152.99,
-    "image_url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=500",
-    "description": "Premium outdoor lounge chair 1 suitable for indoor and outdoor staging.",
-    "color": "Blue",
+    "id": "235",
+    "name": "Rainbow Retro Ribbed Sweater",
+    "category": "Apparel",
+    "price": 41.58,
+    "image_url": "https://cdn11.bigcommerce.com/s-z55culidos/images/stencil/500w/products/235/493/dudes_-_sweater_-_1_a__73519__48201.1721819459.jpg",
+    "description": "Standard fit for a comfortable, relaxed feel. Ribbed neckline, hem, and cuffs.",
+    "color": "Rainbow",
     "in_stock": true,
     "stock_count": 8,
     "reviews": {
-      "rating": 5.0,
-      "count": 173,
-      "comments": [
-        "A perfect addition to my outdoor patio space.",
-        "Assembly took some time but the instructions were clear.",
-        "Extremely comfortable and sturdy!"
-      ]
+      "rating": 4.5,
+      "count": 15,
+      "comments": ["A blast from the past!", "Very cozy."]
     }
   },
   {
-    "id": "PROD-004",
-    "name": "Patio Umbrella 1",
-    "category": "Furniture",
-    "price": 84.79,
-    "image_url": "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=500",
-    "description": "Premium patio umbrella 1 suitable for indoor and outdoor staging.",
-    "color": "Beige",
+    "id": "232",
+    "name": "Retro Striped Mock Neck Knit Vest",
+    "category": "Apparel",
+    "price": 58.25,
+    "image_url": "https://cdn11.bigcommerce.com/s-z55culidos/images/stencil/500w/products/232/486/gals_-_tops_-_sleeveless_-_1__77518__99333.1721819455.jpg",
+    "description": "Snug mock neck for a sleek profile.",
+    "color": "Striped",
     "in_stock": true,
-    "stock_count": 2,
+    "stock_count": 9,
     "reviews": {
-      "rating": 4.1,
-      "count": 23,
-      "comments": [
-        "Very high build quality, weather resistant.",
-        "Extremely comfortable and sturdy!"
-      ]
+      "rating": 4.6,
+      "count": 18,
+      "comments": ["Perfect layering piece.", "Love the retro stripes."]
     }
   },
   {
-    "id": "PROD-005",
-    "name": "Adirondack Chair 1",
-    "category": "Furniture",
-    "price": 80.99,
-    "image_url": "https://images.unsplash.com/photo-1561053720-76cd73ff22c3?w=500",
-    "description": "Premium adirondack chair 1 suitable for indoor and outdoor staging.",
-    "color": "White",
-    "in_stock": false,
-    "stock_count": 0,
+    "id": "231",
+    "name": "Classic Cable Knit Cardigan",
+    "category": "Apparel",
+    "price": 58.25,
+    "image_url": "https://cdn11.bigcommerce.com/s-z55culidos/images/stencil/500w/products/231/484/gals_-_tops_-_11_-_a__68144__13834.1721819454.jpg",
+    "description": "Cropped silhouette for a modern twist on a classic style.",
+    "color": "Ivory",
+    "in_stock": true,
+    "stock_count": 14,
     "reviews": {
-      "rating": 3.9,
-      "count": 118,
-      "comments": [
-        "Assembly took some time but the instructions were clear.",
-        "A perfect addition to my outdoor patio space.",
-        "Exceeded my expectations, beautiful color."
-      ]
+      "rating": 4.7,
+      "count": 31,
+      "comments": ["Timeless cardigan.", "Soft and holds shape well."]
+    }
+  },
+  {
+    "id": "230",
+    "name": "Soft Knit Pullover",
+    "category": "Apparel",
+    "price": 58.25,
+    "image_url": "https://cdn11.bigcommerce.com/s-z55culidos/images/stencil/500w/products/230/482/gal_-_tops_-_10_-_a__97747__18392.1721819452.jpg",
+    "description": "Relaxed fit for a comfortable, loose feel. Ribbed hem and cuffs.",
+    "color": "Sky Blue",
+    "in_stock": true,
+    "stock_count": 10,
+    "reviews": {
+      "rating": 4.4,
+      "count": 22,
+      "comments": ["Extremely soft pullover.", "Great color selection."]
     }
   },
   {

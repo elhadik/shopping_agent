@@ -1549,7 +1549,7 @@
                             <div class="message-bubble">
                                 Welcome to Commerce.com! I am your AI concierge. I can search our catalog for premium furniture or electronics, provide specific product details, or add items directly to your cart. 
                                 <br><br>
-                                What can I help you discover today? (Try asking: <i>"Show me outdoor patio furniture"</i>)
+                                What can I help you discover today? (Try asking: <i>"Show me retro sweaters"</i>)
                             </div>
                             <span class="message-time">Just Now</span>
                         </div>
@@ -2112,6 +2112,10 @@
                             }
                             try {
                                 const event = JSON.parse(dataStr);
+                                if (event.error) {
+                                    bubble.innerHTML = `<span style="color: #ef4444; font-weight: 600;">Error:</span> ${event.error}`;
+                                    bubble.classList.add('error-bubble');
+                                }
                                 if (event.text !== undefined) {
                                     bubble.innerHTML = event.text.trim().replace(/\n/g, '<br>');
                                 }
