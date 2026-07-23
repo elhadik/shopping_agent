@@ -96,6 +96,39 @@ Once configured, you can call the following tools directly through your AI assis
 
 ---
 
+## 🛍️ Live Catalog Integration with BigCommerce B2C Storefront MCP
+
+This project integrates a live, production-grade **BigCommerce Storefront B2C MCP Server** to query actual product catalogs rather than relying on static mock databases.
+
+### 1. Enable Configuration
+To route product searches and inventory updates to the live BigCommerce MCP server, append the target store endpoint details to your `.env` configuration:
+
+```env
+BIGCOMMERCE_MCP_URL=https://store-z55culidos-508241.mybigcommerce.com/api/mcp
+```
+
+### 2. Implementation & Schema Translation
+*   **Stateless Handshake Transport (`src/main.go`)**: The agent initiates a session on the BigCommerce MCP gateway via the JSON-RPC `/initialize` handshake, captures the returned `Mcp-Session-Id` header, and passes it forward during subsequent `/tools/call` requests.
+*   **Dynamic Product Translation**: The search tool converts BigCommerce store items (`BCProduct` format containing entity IDs, primary image resources, and localized descriptions) back to the standard ADK `Product` structure dynamically. This keeps all other application features (including A2UI product sliders, shopping carts, and detailed view pages) fully compatible.
+
+### 3. Running with a Local Agent Bypass
+To test code updates or query the live BigCommerce database locally without deploying changes to the remote Vertex AI Cloud Run container:
+1. Start the agent locally in HTTP server mode on port `8082`:
+   ```bash
+   ./commerce_agent web -port 8082 api
+   ```
+2. Enable local proxy routing by configuring the local bypass URL in `.env`:
+   ```env
+   LOCAL_AGENT_URL=http://localhost:8082
+   ```
+3. Run the storefront app server:
+   ```bash
+   ./web_storefront
+   ```
+The web storefront proxy server will intercept chat prompts and forward them to your local agent instance rather than the remote deployed container, letting you test MCP integrations in real-time.
+
+---
+
 ## 🛠️ Local Setup and Installation
 
 ### 1. Configure Secrets
