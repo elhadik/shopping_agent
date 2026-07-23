@@ -257,6 +257,7 @@ func mapBCProductsToProducts(bcProducts []BCProduct, contents []MCPContent) []Pr
 			Price:       parsePrice(bcp.Price),
 			ImageURL:    imageURL,
 			Description: bcp.Description,
+			Category:    "Apparel",
 			InStock:     true,
 			StockCount:  99,
 		})
